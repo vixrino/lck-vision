@@ -26,3 +26,11 @@ def iter_frames(path, every=1.0, start=0.0, end=None):
     cap.release()
 
 
+def read_frame(path, t):
+    cap = cv2.VideoCapture(str(path))
+    cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
+    ok, frame = cap.read()
+    cap.release()
+    if not ok:
+        raise ValueError(f"no frame at {t}s")
+    return frame
