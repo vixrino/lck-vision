@@ -11,3 +11,10 @@ class Rect:
         return frame[self.y:self.y + self.h, self.x:self.x + self.w]
 
 
+@dataclass(frozen=True)
+class Layout:
+    minimap: Rect
+    blue_portraits: list
+    red_portraits: list
+
+
