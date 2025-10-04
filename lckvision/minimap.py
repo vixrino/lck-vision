@@ -8,3 +8,5 @@ def lane_ratio(minimap):
     return lanes.mean()
 
 
+def is_ingame(minimap):
+    return lane_ratio(minimap) > 0.03
