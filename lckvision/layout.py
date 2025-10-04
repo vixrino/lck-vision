@@ -22,3 +22,8 @@ def portrait_column(x):
     return [Rect(x, 96 + 71 * i, 34, 34) for i in range(5)]
 
 
+LCK_2025 = Layout(
+    minimap=Rect(1100, 532, 176, 178),
+    blue_portraits=portrait_column(46),
+    red_portraits=portrait_column(1200),
+)
