@@ -18,3 +18,7 @@ class Layout:
     red_portraits: list
 
 
+def portrait_column(x):
+    return [Rect(x, 96 + 71 * i, 34, 34) for i in range(5)]
+
+
