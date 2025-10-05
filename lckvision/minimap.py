@@ -37,3 +37,18 @@ def icon_templates(portrait):
     return templates
 
 
+def score_map(minimap, templates):
+    h, w = minimap.shape[:2]
+    best = np.full((h, w), -1.0, np.float32)
+
+    for icon, mask in templates:
+        size = icon.shape[0]
+        res = cv2.matchTemplate(minimap, icon, cv2.TM_CCOEFF_NORMED, mask=mask)
+        res = np.nan_to_num(res, nan=-1, posinf=-1, neginf=-1)
+        ph, pw = res.shape
+        off = size // 2
+        best[off:off + ph, off:off + pw] = np.maximum(best[off:off + ph, off:off + pw], res)
+
+    return best
+
+
