@@ -1,3 +1,5 @@
+import cv2
+
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
@@ -10,3 +12,5 @@ def extract(frame, layout):
     return [r.crop(frame).copy() for r in rects]
 
 
+def save_strip(portraits, path):
+    cv2.imwrite(str(path), cv2.hconcat(portraits))
