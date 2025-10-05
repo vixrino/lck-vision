@@ -52,3 +52,12 @@ def score_map(minimap, templates):
     return best
 
 
+def locate(minimap, templates_by_player, min_score=MIN_SCORE):
+    h, w = minimap.shape[:2]
+    found = []
+    for player, templates in enumerate(templates_by_player):
+        scores = score_map(minimap, templates)
+        _, value, _, (x, y) = cv2.minMaxLoc(scores)
+        if value >= min_score:
+            found.append(Detection(player, x / w, y / h, float(value)))
+    return found
