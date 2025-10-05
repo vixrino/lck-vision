@@ -1,5 +1,8 @@
 import cv2
 
+ICON_SIZES = range(11, 16)
+MIN_SCORE = 0.7
+
 
 def lane_ratio(minimap):
     hsv = cv2.cvtColor(minimap, cv2.COLOR_BGR2HSV)
