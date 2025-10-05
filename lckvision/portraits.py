@@ -1,5 +1,7 @@
 import cv2
 
+from .minimap import icon_templates
+
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
@@ -10,6 +12,10 @@ def players():
 def extract(frame, layout):
     rects = layout.blue_portraits + layout.red_portraits
     return [r.crop(frame).copy() for r in rects]
+
+
+def templates(frame, layout):
+    return [icon_templates(p) for p in extract(frame, layout)]
 
 
 def save_strip(portraits, path):
