@@ -1,7 +1,17 @@
+from dataclasses import dataclass
+
 import cv2
 
 ICON_SIZES = range(11, 16)
 MIN_SCORE = 0.7
+
+
+@dataclass
+class Detection:
+    player: int
+    x: float
+    y: float
+    score: float
 
 
 def lane_ratio(minimap):
