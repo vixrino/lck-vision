@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 import cv2
+import numpy as np
 
 ICON_SIZES = range(11, 16)
 MIN_SCORE = 0.7
@@ -23,5 +24,16 @@ def lane_ratio(minimap):
 
 def is_ingame(minimap):
     return lane_ratio(minimap) > 0.03
+
+
+def icon_templates(portrait):
+    inner = portrait[3:-3, 3:-3]
+    templates = []
+    for size in ICON_SIZES:
+        icon = cv2.resize(inner, (size, size), interpolation=cv2.INTER_AREA)
+        mask = np.zeros((size, size), np.uint8)
+        cv2.circle(mask, (size // 2, size // 2), size // 2 - 2, 255, -1)
+        templates.append((icon, cv2.merge([mask] * 3)))
+    return templates
 
 
