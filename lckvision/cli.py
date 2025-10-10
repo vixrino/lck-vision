@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import cv2
@@ -28,3 +29,25 @@ def cmd_frame(args):
     print(f"{len(rows)} champions -> {args.out}")
 
 
+def main():
+    parser = argparse.ArgumentParser(prog="lckvision")
+    sub = parser.add_subparsers(required=True)
+
+    p = sub.add_parser("track")
+    p.add_argument("video")
+    p.add_argument("--ref", type=float, required=True, help="timestamp (s) where all 10 portraits are visible")
+    p.add_argument("--every", type=float, default=1.0)
+    p.add_argument("--start", type=float, default=0.0)
+    p.add_argument("--end", type=float)
+    p.add_argument("-o", "--out", default="output/tracks.csv")
+    p.set_defaults(func=cmd_track)
+
+    p = sub.add_parser("frame")
+    p.add_argument("video")
+    p.add_argument("t", type=float)
+    p.add_argument("--ref", type=float, required=True)
+    p.add_argument("-o", "--out", default="output/frame.png")
+    p.set_defaults(func=cmd_frame)
+
+    args = parser.parse_args()
+    args.func(args)
