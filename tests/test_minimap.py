@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
 
+from lckvision.minimap import icon_templates, locate
+
 
 def fake_portrait(seed):
     rng = np.random.default_rng(seed)
@@ -12,5 +14,20 @@ def paste_icon(minimap, portrait, cx, cy, size=13):
     icon = cv2.resize(portrait[3:-3, 3:-3], (size, size), interpolation=cv2.INTER_AREA)
     x, y = cx - size // 2, cy - size // 2
     minimap[y:y + size, x:x + size] = icon
+
+
+def test_locate_finds_pasted_icons():
+    minimap = np.full((178, 176, 3), 40, np.uint8)
+    portraits = [fake_portrait(i) for i in range(3)]
+    spots = [(30, 40), (120, 60), (90, 150)]
+    for p, (x, y) in zip(portraits, spots):
+        paste_icon(minimap, p, x, y)
+
+    found = locate(minimap, [icon_templates(p) for p in portraits])
+
+    assert [d.player for d in found] == [0, 1, 2]
+    for d, (x, y) in zip(found, spots):
+        assert abs(d.x * 176 - x) <= 1
+        assert abs(d.y * 178 - y) <= 1
 
 
