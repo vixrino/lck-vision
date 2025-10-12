@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-from lckvision.minimap import icon_templates, locate
+from lckvision.minimap import icon_templates, is_ingame, locate
 
 
 def fake_portrait(seed):
@@ -39,3 +39,5 @@ def test_icon_on_the_edge():
     assert len(found) == 1
 
 
+def test_black_screen_is_not_ingame():
+    assert not is_ingame(np.zeros((178, 176, 3), np.uint8))
