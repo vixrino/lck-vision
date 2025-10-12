@@ -31,3 +31,11 @@ def test_locate_finds_pasted_icons():
         assert abs(d.y * 178 - y) <= 1
 
 
+def test_icon_on_the_edge():
+    minimap = np.full((178, 176, 3), 40, np.uint8)
+    portrait = fake_portrait(7)
+    paste_icon(minimap, portrait, 6, 170)
+    found = locate(minimap, [icon_templates(portrait)])
+    assert len(found) == 1
+
+
