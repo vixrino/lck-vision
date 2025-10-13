@@ -1,4 +1,18 @@
+from dataclasses import dataclass
+
 import cv2
+import numpy as np
+
+ICON_SIZES = range(11, 16)
+MIN_SCORE = 0.7
+
+
+@dataclass
+class Detection:
+    player: int
+    x: float
+    y: float
+    score: float
 
 
 def lane_ratio(minimap):
@@ -10,3 +24,40 @@ def lane_ratio(minimap):
 
 def is_ingame(minimap):
     return lane_ratio(minimap) > 0.03
+
+
+def icon_templates(portrait):
+    inner = portrait[3:-3, 3:-3]
+    templates = []
+    for size in ICON_SIZES:
+        icon = cv2.resize(inner, (size, size), interpolation=cv2.INTER_AREA)
+        mask = np.zeros((size, size), np.uint8)
+        cv2.circle(mask, (size // 2, size // 2), size // 2 - 2, 255, -1)
+        templates.append((icon, cv2.merge([mask] * 3)))
+    return templates
+
+
+def score_map(minimap, templates):
+    h, w = minimap.shape[:2]
+    best = np.full((h, w), -1.0, np.float32)
+
+    for icon, mask in templates:
+        size = icon.shape[0]
+        res = cv2.matchTemplate(minimap, icon, cv2.TM_CCOEFF_NORMED, mask=mask)
+        res = np.nan_to_num(res, nan=-1, posinf=-1, neginf=-1)
+        ph, pw = res.shape
+        off = size // 2
+        best[off:off + ph, off:off + pw] = np.maximum(best[off:off + ph, off:off + pw], res)
+
+    return best
+
+
+def locate(minimap, templates_by_player, min_score=MIN_SCORE):
+    h, w = minimap.shape[:2]
+    found = []
+    for player, templates in enumerate(templates_by_player):
+        scores = score_map(minimap, templates)
+        _, value, _, (x, y) = cv2.minMaxLoc(scores)
+        if value >= min_score:
+            found.append(Detection(player, x / w, y / h, float(value)))
+    return found
