@@ -15,3 +15,8 @@ Les games pro ne sont pas sur l'API publique de Riot, donc l'idée c'est de réc
 
 ## Utilisation
 
+```bash
+pip install -r requirements.txt
+python -m lckvision track data/game.mp4 --ref 600 -o output/tracks.csv
+python -m lckvision frame data/game.mp4 900 --ref 600
+```
