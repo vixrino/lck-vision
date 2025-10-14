@@ -23,6 +23,14 @@ class Layout:
     blue_portraits: list
     red_portraits: list
 
+    def scaled(self, width):
+        k = width / BASE_WIDTH
+        return Layout(
+            self.minimap.scaled(k),
+            [r.scaled(k) for r in self.blue_portraits],
+            [r.scaled(k) for r in self.red_portraits],
+        )
+
 
 def portrait_column(x):
     return [Rect(x, 96 + 71 * i, 34, 34) for i in range(5)]
