@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 
+BASE_WIDTH = 1280
+
+
 @dataclass(frozen=True)
 class Rect:
     x: int
