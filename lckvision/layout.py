@@ -13,6 +13,9 @@ class Rect:
     def crop(self, frame):
         return frame[self.y:self.y + self.h, self.x:self.x + self.w]
 
+    def scaled(self, k):
+        return Rect(round(self.x * k), round(self.y * k), round(self.w * k), round(self.h * k))
+
 
 @dataclass(frozen=True)
 class Layout:
