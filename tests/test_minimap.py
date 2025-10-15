@@ -41,3 +41,5 @@ def test_icon_on_the_edge():
 
 def test_black_screen_is_not_ingame():
     assert not is_ingame(np.zeros((178, 176, 3), np.uint8))
+
+
