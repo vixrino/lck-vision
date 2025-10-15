@@ -7,6 +7,7 @@ from .video import iter_frames, read_frame
 
 def track(path, ref_time, every=1.0, start=0.0, end=None, layout=LCK_2025):
     ref = read_frame(path, ref_time)
+    layout = layout.scaled(ref.shape[1])
     templates = portraits.templates(ref, layout)
     names = portraits.players()
 
