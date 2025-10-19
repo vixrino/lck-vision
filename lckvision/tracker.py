@@ -23,3 +23,10 @@ def track(path, ref_time, every=1.0, start=0.0, end=None, layout=LCK_2025):
     return pd.DataFrame(rows, columns=["t", "team", "role", "x", "y", "score"])
 
 
+def smooth(df, max_jump=0.25):
+    out = []
+    for _, g in df.sort_values("t").groupby(["team", "role"]):
+        jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
+        dt = g["t"].diff().fillna(1)
+        out.append(g[(jump / dt <= max_jump) | jump.isna() | (dt > 10)])
+    return pd.concat(out).sort_values(["t", "team", "role"]).reset_index(drop=True)
