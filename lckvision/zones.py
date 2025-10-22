@@ -17,3 +17,9 @@ def zone(x, y):
     return "blue jungle" if y > x else "red jungle"
 
 
+def add_zones(df):
+    df = df.copy()
+    df["zone"] = [zone(x, y) for x, y in zip(df["x"], df["y"])]
+    return df
+
+
