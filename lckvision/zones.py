@@ -23,3 +23,7 @@ def add_zones(df):
     return df
 
 
+def occupancy(df):
+    df = add_zones(df)
+    table = df.groupby(["team", "role"])["zone"].value_counts(normalize=True).unstack(fill_value=0)
+    return table.reindex(columns=ZONES, fill_value=0)
