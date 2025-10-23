@@ -3,7 +3,7 @@ from pathlib import Path
 
 import cv2
 
-from . import draw, minimap, portraits, tracker
+from . import background, draw, minimap, portraits, tracker
 from .layout import LCK_2025
 from .video import read_frame
 
@@ -28,6 +28,14 @@ def cmd_frame(args):
         rows.append({"team": team, "role": role, "x": d.x, "y": d.y})
     cv2.imwrite(args.out, draw.annotate(mm, rows))
     print(f"{len(rows)} champions -> {args.out}")
+
+
+def cmd_background(args):
+    frame = read_frame(args.video, 0)
+    layout = LCK_2025.scaled(frame.shape[1])
+    img = background.clean_minimap(args.video, args.every, layout)
+    cv2.imwrite(args.out, img)
+    print(f"clean minimap -> {args.out}")
 
 
 def main():
