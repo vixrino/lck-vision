@@ -58,5 +58,11 @@ def main():
     p.add_argument("-o", "--out", default="output/frame.png")
     p.set_defaults(func=cmd_frame)
 
+    p = sub.add_parser("background")
+    p.add_argument("video")
+    p.add_argument("--every", type=float, default=15)
+    p.add_argument("-o", "--out", default="output/minimap.png")
+    p.set_defaults(func=cmd_background)
+
     args = parser.parse_args()
     args.func(args)
