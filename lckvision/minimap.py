@@ -55,12 +55,23 @@ def score_map(minimap, templates):
     return best
 
 
-def locate(minimap, templates_by_player, min_score=MIN_SCORE):
+def locate(minimap, templates_by_player, min_score=MIN_SCORE, radius=6):
     h, w = minimap.shape[:2]
-    found = []
+    candidates = []
     for player, templates in enumerate(templates_by_player):
         scores = score_map(minimap, templates)
         _, value, _, (x, y) = cv2.minMaxLoc(scores)
-        if value >= min_score:
-            found.append(Detection(player, x / w, y / h, float(value)))
-    return found
+        candidates.append((value, player, x, y, scores))
+
+    taken = np.zeros((h, w), np.uint8)
+    found = []
+    for value, player, x, y, scores in sorted(candidates, key=lambda c: -c[0]):
+        if taken[y, x]:
+            scores = np.where(taken > 0, -1, scores).astype(np.float32)
+            _, value, _, (x, y) = cv2.minMaxLoc(scores)
+        if value < min_score:
+            continue
+        cv2.circle(taken, (x, y), radius, 1, -1)
+        found.append(Detection(player, x / w, y / h, float(value)))
+
+    return sorted(found, key=lambda d: d.player)
