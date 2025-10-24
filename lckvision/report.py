@@ -27,3 +27,11 @@ def density(df, bins=48, blur=2.5):
     return hist / hist.max() if hist.max() > 0 else hist
 
 
+def show_map(ax, background):
+    ax.imshow(cv2.cvtColor(background, cv2.COLOR_BGR2RGB), extent=[0, 1, 1, 0])
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+
