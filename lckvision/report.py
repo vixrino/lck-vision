@@ -35,3 +35,9 @@ def show_map(ax, background):
         spine.set_visible(False)
 
 
+def overlay(ax, df, team, background):
+    show_map(ax, background)
+    heat = np.ma.masked_less(density(df), 0.08)
+    ax.imshow(heat, extent=[0, 1, 1, 0], cmap=TEAM_CMAPS[team], alpha=0.75, vmin=0, vmax=1)
+
+
