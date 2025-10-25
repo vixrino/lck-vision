@@ -2,8 +2,9 @@ import argparse
 from pathlib import Path
 
 import cv2
+import pandas as pd
 
-from . import background, draw, minimap, portraits, tracker
+from . import background, draw, minimap, portraits, report, tracker
 from .layout import LCK_2025
 from .video import read_frame
 
@@ -36,6 +37,11 @@ def cmd_background(args):
     img = background.clean_minimap(args.video, args.every, layout)
     cv2.imwrite(args.out, img)
     print(f"clean minimap -> {args.out}")
+
+
+def cmd_report(args):
+    df = pd.read_csv(args.csv)
+    report.build(df, Path(args.out), cv2.imread(args.background))
 
 
 def main():
