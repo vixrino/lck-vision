@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from .portraits import ROLES
 
 TEAM_COLORS = {"blue": "#2a6fdb", "red": "#d6453d"}
 TEAM_CMAPS = {"blue": "Blues", "red": "Reds"}
@@ -39,5 +40,17 @@ def overlay(ax, df, team, background):
     show_map(ax, background)
     heat = np.ma.masked_less(density(df), 0.08)
     ax.imshow(heat, extent=[0, 1, 1, 0], cmap=TEAM_CMAPS[team], alpha=0.75, vmin=0, vmax=1)
+
+
+def player_heatmaps(df, background, path):
+    fig, axes = plt.subplots(2, 5, figsize=(14, 6.2))
+    for row, team in enumerate(["blue", "red"]):
+        for col, role in enumerate(ROLES):
+            ax = axes[row, col]
+            overlay(ax, df[(df.team == team) & (df.role == role)], team, background)
+            ax.set_title(f"{team} {role}", color=TEXT)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
 
 
