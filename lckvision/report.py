@@ -54,3 +54,13 @@ def player_heatmaps(df, background, path):
     plt.close(fig)
 
 
+def team_heatmaps(df, background, path):
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.8))
+    for ax, team in zip(axes, ["blue", "red"]):
+        overlay(ax, df[df.team == team], team, background)
+        ax.set_title(f"{team} side", color=TEXT)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
