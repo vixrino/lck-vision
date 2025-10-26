@@ -18,7 +18,7 @@ def cmd_track(args):
 def cmd_frame(args):
     ref = read_frame(args.video, args.ref)
     frame = read_frame(args.video, args.t)
-    layout = LCK_2025
+    layout = LCK_2025.scaled(frame.shape[1])
     names = portraits.players()
     mm = layout.minimap.crop(frame)
     rows = []

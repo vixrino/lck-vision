@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 
+BASE_WIDTH = 1280
+
+
 @dataclass(frozen=True)
 class Rect:
     x: int
@@ -10,12 +13,23 @@ class Rect:
     def crop(self, frame):
         return frame[self.y:self.y + self.h, self.x:self.x + self.w]
 
+    def scaled(self, k):
+        return Rect(round(self.x * k), round(self.y * k), round(self.w * k), round(self.h * k))
+
 
 @dataclass(frozen=True)
 class Layout:
     minimap: Rect
     blue_portraits: list
     red_portraits: list
+
+    def scaled(self, width):
+        k = width / BASE_WIDTH
+        return Layout(
+            self.minimap.scaled(k),
+            [r.scaled(k) for r in self.blue_portraits],
+            [r.scaled(k) for r in self.red_portraits],
+        )
 
 
 def portrait_column(x):
