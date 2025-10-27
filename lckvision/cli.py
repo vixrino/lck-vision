@@ -70,5 +70,11 @@ def main():
     p.add_argument("-o", "--out", default="output/minimap.png")
     p.set_defaults(func=cmd_background)
 
+    p = sub.add_parser("report")
+    p.add_argument("csv")
+    p.add_argument("--background", default="output/minimap.png")
+    p.add_argument("-o", "--out", default="output/report")
+    p.set_defaults(func=cmd_report)
+
     args = parser.parse_args()
     args.func(args)
