@@ -30,3 +30,5 @@ def smooth(df, max_jump=0.25):
         dt = g["t"].diff().fillna(1)
         out.append(g[(jump / dt <= max_jump) | jump.isna() | (dt > 10)])
     return pd.concat(out).sort_values(["t", "team", "role"]).reset_index(drop=True)
+
+
