@@ -100,4 +100,5 @@ def build(df, out, background):
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
     jungle_paths(df, background, out / "jungle_paths.png")
+    zone_table(df, out / "zones.png")
     print(f"report -> {out}")
