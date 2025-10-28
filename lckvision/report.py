@@ -83,4 +83,5 @@ def build(df, out, background):
     out.mkdir(parents=True, exist_ok=True)
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
+    jungle_paths(df, background, out / "jungle_paths.png")
     print(f"report -> {out}")
