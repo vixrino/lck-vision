@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from . import zones
 from .portraits import ROLES
 
 TEAM_COLORS = {"blue": "#2a6fdb", "red": "#d6453d"}
@@ -74,6 +75,21 @@ def jungle_paths(df, background, path, until=210):
         ax.scatter(g.x.iloc[0], g.y.iloc[0], color=TEAM_COLORS[team], s=60, edgecolor="white", lw=2, zorder=3)
     ax.set_title(f"jungle pathing (0:00 - {until // 60}:{until % 60:02d})", color=TEXT)
     ax.legend(loc="lower right", frameon=False, labelcolor="white")
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
+def zone_table(df, path):
+    table = zones.occupancy(df) * 100
+    table.index = [f"{t} {r}" for t, r in table.index]
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.imshow(table.to_numpy(), cmap="Greys", vmin=0, vmax=100, aspect="auto")
+    ax.set_xticks(range(len(table.columns)), table.columns, rotation=30, ha="right")
+    ax.set_yticks(range(len(table.index)), table.index)
+    for (i, j), v in np.ndenumerate(table.to_numpy()):
+        ax.text(j, i, f"{v:.0f}", ha="center", va="center", color="white" if v > 50 else TEXT, fontsize=9)
+    ax.set_title("% of time spent in each zone", color=TEXT)
     fig.tight_layout()
     fig.savefig(path, dpi=110)
     plt.close(fig)
