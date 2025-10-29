@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .zones import zone
+
 
 @dataclass
 class Fight:
@@ -49,3 +51,13 @@ def detect(df, max_gap=6, min_duration=4):
     return [f for f in fights if f.duration >= min_duration]
 
 
+def describe(fights):
+    return [
+        {
+            "start": f"{int(f.start // 60):02d}:{int(f.start % 60):02d}",
+            "duration": int(f.duration),
+            "players": f.size,
+            "zone": zone(f.x, f.y),
+        }
+        for f in fights
+    ]
