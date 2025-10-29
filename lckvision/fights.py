@@ -30,3 +30,22 @@ def fight_at(snapshot, radius=0.12, min_players=4):
     return best
 
 
+def detect(df, max_gap=6, min_duration=4):
+    hits = []
+    for t, snapshot in df.groupby("game_time"):
+        hit = fight_at(snapshot)
+        if hit:
+            hits.append((t, *hit))
+
+    fights = []
+    for t, x, y, size in hits:
+        last = fights[-1] if fights else None
+        if last and t - last.end <= max_gap:
+            last.end = t
+            last.size = max(last.size, size)
+        else:
+            fights.append(Fight(t, t, x, y, size))
+
+    return [f for f in fights if f.duration >= min_duration]
+
+
