@@ -1,6 +1,6 @@
 import pandas as pd
 
-from lckvision.fights import fight_at
+from lckvision.fights import detect, fight_at
 
 
 def snapshot(t, positions):
@@ -21,3 +21,13 @@ def test_fight_needs_both_teams():
     assert fight_at(snapshot(0, one_team)) is None
 
 
+def test_detect_merges_consecutive_seconds():
+    df = pd.concat(
+        [snapshot(t, GROUPED) for t in range(100, 110)]
+        + [snapshot(t, SPREAD) for t in range(110, 130)]
+        + [snapshot(t, GROUPED) for t in range(130, 132)]
+    )
+    found = detect(df)
+    assert len(found) == 1
+    assert found[0].start == 100
+    assert found[0].end == 109
