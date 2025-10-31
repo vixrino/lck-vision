@@ -4,8 +4,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
-from . import zones
+from . import fights, zones
 from .portraits import ROLES
 
 TEAM_COLORS = {"blue": "#2a6fdb", "red": "#d6453d"}
@@ -95,10 +96,31 @@ def zone_table(df, path):
     plt.close(fig)
 
 
+def fight_timeline(found, length, path):
+    fig, ax = plt.subplots(figsize=(10, 2.4))
+    for f in found:
+        ax.barh(0, f.duration, left=f.start, height=0.5, color="#555555")
+        ax.text(f.start + f.duration / 2, 0.38, zones.zone(f.x, f.y), ha="center", fontsize=8, color=TEXT, rotation=40)
+    ticks = np.arange(0, length + 1, 300)
+    ax.set_xticks(ticks, [f"{int(t // 60)}:00" for t in ticks])
+    ax.set_yticks([])
+    ax.set_xlim(0, length)
+    ax.set_ylim(-0.5, 1.4)
+    ax.spines["left"].set_visible(False)
+    ax.set_title(f"{len(found)} fights detected", color=TEXT, loc="left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def build(df, out, background):
     out.mkdir(parents=True, exist_ok=True)
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
     jungle_paths(df, background, out / "jungle_paths.png")
     zone_table(df, out / "zones.png")
-    print(f"report -> {out}")
+
+    found = fights.detect(df)
+    fight_timeline(found, df.game_time.max(), out / "fights.png")
+    pd.DataFrame(fights.describe(found)).to_csv(out / "fights.csv", index=False)
+    print(f"report -> {out} ({len(found)} fights)")
