@@ -59,6 +59,11 @@ def score_map(minimap, templates):
     return best
 
 
+def foreground(minimap, background, threshold=35):
+    moved = cv2.absdiff(minimap, background).max(axis=2) > threshold
+    return cv2.blur(moved.astype(np.float32), (9, 9))
+
+
 def locate(minimap, templates_by_player, min_score=MIN_SCORE, radius=6):
     h, w = minimap.shape[:2]
     candidates = []
