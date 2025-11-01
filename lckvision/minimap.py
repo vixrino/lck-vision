@@ -28,7 +28,7 @@ def wall_ratio(minimap):
 
 
 def is_ingame(minimap):
-    return lane_ratio(minimap) > 0.03
+    return 0.04 < lane_ratio(minimap) < 0.14 and 0.28 < wall_ratio(minimap) < 0.42
 
 
 def icon_templates(portrait):
