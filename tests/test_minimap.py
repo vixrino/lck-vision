@@ -49,3 +49,14 @@ def test_layout_scaling():
     assert LCK_2025.scaled(1280) == LCK_2025
 
 
+def test_background_filters_static_lookalikes():
+    portrait = fake_portrait(3)
+    background = np.full((178, 176, 3), 40, np.uint8)
+    paste_icon(background, portrait, 50, 50)
+    minimap = background.copy()
+    paste_icon(minimap, portrait, 130, 120)
+
+    found = locate(minimap, [icon_templates(portrait)], background)
+
+    assert len(found) == 1
+    assert abs(found[0].x * 176 - 130) <= 1
