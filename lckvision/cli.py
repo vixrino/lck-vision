@@ -63,6 +63,7 @@ def main():
     p.add_argument("video")
     p.add_argument("t", type=float)
     p.add_argument("--ref", type=float, required=True)
+    p.add_argument("--background", help="clean minimap from the background command")
     p.add_argument("-o", "--out", default="output/frame.png")
     p.set_defaults(func=cmd_frame)
 
