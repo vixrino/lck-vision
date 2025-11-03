@@ -34,7 +34,8 @@ def smooth(df, max_jump=0.25):
     return pd.concat(out).sort_values(["t", "team", "role"]).reset_index(drop=True)
 
 
-def add_game_time(df):
+def add_game_time(df, game_start=None):
     df = df.copy()
-    df.insert(1, "game_time", df["t"] - df["t"].min())
+    start = df["t"].min() if game_start is None else game_start
+    df.insert(1, "game_time", df["t"] - start)
     return df
