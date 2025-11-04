@@ -25,12 +25,12 @@ def track(path, ref_time, every=1.0, start=0.0, end=None, layout=LCK_2025):
     return pd.DataFrame(rows, columns=["t", "team", "role", "x", "y", "score"])
 
 
-def smooth(df, max_jump=0.25):
+def smooth(df, window=5, max_dist=0.12):
     out = []
     for _, g in df.sort_values("t").groupby(["team", "role"]):
-        jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
-        dt = g["t"].diff().fillna(1)
-        out.append(g[(jump / dt <= max_jump) | jump.isna() | (dt > 10)])
+        median = g[["x", "y"]].rolling(window, center=True, min_periods=1).median()
+        dist = ((g[["x", "y"]] - median) ** 2).sum(axis=1) ** 0.5
+        out.append(g[dist <= max_dist])
     return pd.concat(out).sort_values(["t", "team", "role"]).reset_index(drop=True)
 
 
