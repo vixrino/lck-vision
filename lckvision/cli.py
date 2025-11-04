@@ -56,6 +56,7 @@ def main():
     p.add_argument("--every", type=float, default=1.0)
     p.add_argument("--start", type=float, default=0.0)
     p.add_argument("--end", type=float)
+    p.add_argument("--game-start", type=float, help="timestamp (s) where the in-game clock shows 0:00")
     p.add_argument("-o", "--out", default="output/tracks.csv")
     p.set_defaults(func=cmd_track)
 
