@@ -41,7 +41,7 @@ def cmd_background(args):
 
 
 def cmd_report(args):
-    df = pd.read_csv(args.csv)
+    df = tracker.smooth(pd.read_csv(args.csv))
     report.build(df, Path(args.out), cv2.imread(args.background))
 
 
