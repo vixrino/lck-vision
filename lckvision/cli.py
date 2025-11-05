@@ -11,7 +11,6 @@ from .video import read_frame
 
 def cmd_track(args):
     df = tracker.track(args.video, args.ref, args.every, args.start, args.end)
-    df = tracker.smooth(df)
     df = tracker.add_game_time(df, args.game_start)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
