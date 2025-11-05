@@ -1,6 +1,6 @@
 import pandas as pd
 
-from lckvision.tracker import smooth
+from lckvision.tracker import add_game_time, smooth
 
 
 def path_with_outlier():
@@ -20,3 +20,7 @@ def test_smooth_drops_single_outlier():
     assert len(df) == 6
 
 
+def test_game_time():
+    df = add_game_time(path_with_outlier(), game_start=2)
+    assert df["game_time"].tolist()[:3] == [-2, -1, 0]
+    assert add_game_time(path_with_outlier())["game_time"].iloc[0] == 0
