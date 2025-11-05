@@ -30,6 +30,11 @@ def density(df, bins=64, blur=2.0):
     return hist / hist.max() if hist.max() > 0 else hist
 
 
+def faded(background):
+    gray = cv2.cvtColor(cv2.cvtColor(background, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2RGB)
+    return cv2.addWeighted(gray, 0.8, cv2.cvtColor(background, cv2.COLOR_BGR2RGB), 0.2, 0)
+
+
 def show_map(ax, background):
     ax.imshow(cv2.cvtColor(background, cv2.COLOR_BGR2RGB), extent=[0, 1, 1, 0])
     ax.set_xticks([])
