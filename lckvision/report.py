@@ -24,7 +24,7 @@ plt.rcParams.update({
 })
 
 
-def density(df, bins=48, blur=2.5):
+def density(df, bins=64, blur=2.0):
     hist, _, _ = np.histogram2d(df["y"], df["x"], bins=bins, range=[[0, 1], [0, 1]])
     hist = cv2.GaussianBlur(hist, (0, 0), blur)
     return hist / hist.max() if hist.max() > 0 else hist
