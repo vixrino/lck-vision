@@ -73,6 +73,12 @@ def team_heatmaps(df, background, path):
     plt.close(fig)
 
 
+def segments(g, max_gap=3, max_jump=0.1):
+    jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
+    breaks = ((g["game_time"].diff() > max_gap) | (jump > max_jump)).cumsum()
+    return [part for _, part in g.groupby(breaks)]
+
+
 def jungle_paths(df, background, path, until=210):
     fig, ax = plt.subplots(figsize=(5.5, 5.5))
     show_map(ax, background)
