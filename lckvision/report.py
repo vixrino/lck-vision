@@ -113,9 +113,9 @@ def zone_table(df, path):
 
 def fight_timeline(found, length, path):
     fig, ax = plt.subplots(figsize=(10, 2.4))
-    for f in found:
+    for i, f in enumerate(found):
         ax.barh(0, f.duration, left=f.start, height=0.5, color="#555555")
-        ax.text(f.start + f.duration / 2, 0.38, zones.zone(f.x, f.y), ha="center", fontsize=8, color=TEXT, rotation=40)
+        ax.text(f.start + f.duration / 2, 0.4 + 0.45 * (i % 2), zones.zone(f.x, f.y), ha="center", fontsize=8, color=TEXT)
     ticks = np.arange(0, length + 1, 300)
     ax.set_xticks(ticks, [f"{int(t // 60)}:00" for t in ticks])
     ax.set_yticks([])
