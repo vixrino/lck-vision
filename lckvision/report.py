@@ -45,8 +45,10 @@ def show_map(ax, background):
 
 def overlay(ax, df, team, background):
     show_map(ax, background)
-    heat = np.ma.masked_less(density(df), 0.08)
-    ax.imshow(heat, extent=[0, 1, 1, 0], cmap=TEAM_CMAPS[team], alpha=0.75, vmin=0, vmax=1)
+    heat = cv2.resize(density(df), (256, 256), interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    rgba = plt.get_cmap(TEAM_CMAPS[team])(0.35 + 0.65 * heat)
+    rgba[..., 3] = (heat * 1.6).clip(0, 0.85)
+    ax.imshow(rgba, extent=[0, 1, 1, 0])
 
 
 def player_heatmaps(df, background, path):
