@@ -18,3 +18,5 @@ def annotate(minimap, rows, scale=4):
         cv2.putText(img, r["role"], (center[0] - 18, center[1] - 9 * scale), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3)
         cv2.putText(img, r["role"], (center[0] - 18, center[1] - 9 * scale), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
     return img
+
+
