@@ -8,6 +8,8 @@ Testé sur **T1 vs Gen.G, game 1, LCK 2025 (W10D3)**, VOD YouTube en 720p.
 
 ![layout](docs/img/layout.jpg)
 
+## Comment ça marche
+
 
 ## Utilisation
 
