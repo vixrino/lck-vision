@@ -1,17 +1,13 @@
 # lck-vision
 
-Analyse de games LCK (League of Legends) à partir de la vidéo du stream, avec OpenCV.
+Analyse de games LCK (League of Legends) à partir de la vidéo du stream, avec de la computer vision (OpenCV).
 
-Les games pro ne sont pas sur l'API publique de Riot, donc l'idée c'est de récupérer les positions des joueurs directement depuis la minimap du broadcast.
+Les games pro ne sont pas dispo sur l'API publique de Riot, donc si on veut des stats de position (heatmaps, pathing du jungler, teamfights...) il faut les sortir directement de la vidéo. C'est ce que fait ce projet : il lit la minimap du broadcast LCK image par image et retrouve où est chaque joueur.
 
-## Avancement
+Testé sur **T1 vs Gen.G, game 1, LCK 2025 (W10D3)**, VOD YouTube en 720p.
 
-- [x] lecture de la vidéo
-- [x] coordonnées de la minimap et des portraits sur l'overlay LCK
-- [x] détection des champions sur la minimap (template matching avec les portraits)
-- [x] tracking sur une vidéo entière -> CSV
-- [ ] heatmaps
-- [ ] teamfights
+![layout](docs/img/layout.jpg)
+
 
 ## Utilisation
 
