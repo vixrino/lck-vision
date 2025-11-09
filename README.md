@@ -29,6 +29,18 @@ Problèmes rencontrés :
 - deux joueurs pouvaient être détectés au même endroit → on assigne les joueurs du meilleur score au moins bon, et une position prise n'est plus dispo pour les suivants
 - des faux positifs sur des zones vides de la carte → voir étape 4
 
+### 4. Une minimap "propre" avec la médiane
+
+Si on prend la médiane de la minimap sur toute la game (une image toutes les 15 s), les champions disparaissent parce qu'ils bougent tout le temps, et il reste juste la carte. À gauche une frame, à droite la médiane :
+
+![clean minimap](docs/img/clean_minimap.jpg)
+
+Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève la plupart des faux positifs.
+
+Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
+
+![detection](docs/img/detection.jpg)
+
 
 ## Utilisation
 
