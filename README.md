@@ -41,6 +41,15 @@ Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
 
 ![detection](docs/img/detection.jpg)
 
+### 5. Tracking
+
+- on prend 1 frame par seconde
+- les frames qui ne sont pas en jeu (draft, replays, plans de la salle) sont ignorées en regardant la quantité de "lane" (beige) et de murs (noir) dans la minimap
+- les positions aberrantes sont enlevées avec une médiane glissante sur 5 s
+- tout est sauvegardé dans un CSV : `t, game_time, team, role, x, y, score`
+
+Sur la game de test : 1720 frames en jeu, **8.9 joueurs détectés par frame en moyenne**, score médian de 0.90.
+
 
 ## Utilisation
 
