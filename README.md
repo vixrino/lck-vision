@@ -50,6 +50,8 @@ Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
 
 Sur la game de test : 1720 frames en jeu, **8.9 joueurs détectés par frame en moyenne**, score médian de 0.90.
 
+## Résultats
+
 
 ## Utilisation
 
