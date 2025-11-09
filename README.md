@@ -52,6 +52,12 @@ Sur la game de test : 1720 frames en jeu, **8.9 joueurs détectés par frame en 
 
 ## Résultats
 
+### Heatmaps par joueur
+
+![heatmaps](docs/img/heatmaps_players.png)
+
+On voit bien les rôles : les tops en top lane, les mids sur l'axe du milieu, les junglers dans leur jungle. Le support de Gen.G (Duro) passe beaucoup de temps dans la rivière côté bot.
+
 
 ## Utilisation
 
