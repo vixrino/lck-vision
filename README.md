@@ -20,6 +20,15 @@ Au lieu d'entraîner un modèle pour reconnaître ~170 champions, je prends les 
 
 ![portraits](docs/img/portraits.png)
 
+### 3. Template matching sur la minimap
+
+Chaque portrait est réduit à la taille d'une icône de minimap (11 à 15 px, on teste plusieurs tailles) avec un masque circulaire, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap.
+
+Problèmes rencontrés :
+- les icônes collées au bord de la minimap n'étaient pas trouvées → padding de la minimap avant le matching
+- deux joueurs pouvaient être détectés au même endroit → on assigne les joueurs du meilleur score au moins bon, et une position prise n'est plus dispo pour les suivants
+- des faux positifs sur des zones vides de la carte → voir étape 4
+
 
 ## Utilisation
 
