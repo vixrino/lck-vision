@@ -134,3 +134,5 @@ Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
 - [ ] comparer plusieurs games d'une même équipe
 - [ ] essayer un petit CNN à la place du template matching
 
+## Structure
+
