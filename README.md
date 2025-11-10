@@ -95,7 +95,19 @@ Il faut une VOD LCK en local (je l'ai téléchargée avec `yt-dlp`, elle n'est p
 ## Utilisation
 
 ```bash
-pip install -r requirements.txt
-python -m lckvision track data/game.mp4 --ref 600 -o output/tracks.csv
-python -m lckvision frame data/game.mp4 900 --ref 600
+# minimap propre (médiane)
+python -m lckvision background data/game.mp4
+
+# tracking : --ref = un moment où les 10 portraits sont visibles
+#            --game-start = moment de la vidéo où le timer est à 0:00
+python -m lckvision track data/game.mp4 --ref 600 --game-start 339 -o output/raw.csv
+
+# graphes
+python -m lckvision report output/raw.csv -o output/report
+
+# vérifier la détection sur une frame
+python -m lckvision frame data/game.mp4 900 --ref 600 --background output/minimap.png
 ```
+
+Les images du README sont faites avec `scripts/make_figures.py`.
+
