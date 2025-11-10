@@ -111,3 +111,11 @@ python -m lckvision frame data/game.mp4 900 --ref 600 --background output/minima
 
 Les images du README sont faites avec `scripts/make_figures.py`.
 
+## Tests
+
+```bash
+pytest
+```
+
+Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
+
