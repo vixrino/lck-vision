@@ -68,6 +68,12 @@ Le début de la game (de 1:30, quand les camps apparaissent, à 3:30). Oner (ble
 
 ![jungle](docs/img/jungle_paths.png)
 
+### Temps passé par zone
+
+La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec des règles sur x et y, voir `zones.py`.
+
+![zones](docs/img/zones.png)
+
 
 ## Utilisation
 
