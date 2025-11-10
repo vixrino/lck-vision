@@ -74,6 +74,14 @@ La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec 
 
 ![zones](docs/img/zones.png)
 
+### Teamfights
+
+Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les secondes consécutives sont regroupées.
+
+![fights](docs/img/fights.png)
+
+J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:42 c'est bien le 5v5 au dragon.
+
 
 ## Utilisation
 
