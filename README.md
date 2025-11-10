@@ -127,3 +127,10 @@ Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
 - le tracking est lent (~9 min pour une game de 30 min sur mon Mac)
 - pas de détection des kills / objectifs, il faudrait de l'OCR sur le scoreboard
 
+## TODO
+
+- [ ] OCR du timer pour trouver `--game-start` tout seul
+- [ ] lire les kills et l'or dans le scoreboard
+- [ ] comparer plusieurs games d'une même équipe
+- [ ] essayer un petit CNN à la place du template matching
+
