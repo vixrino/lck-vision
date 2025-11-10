@@ -82,6 +82,15 @@ Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 
 
 J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:42 c'est bien le 5v5 au dragon.
 
+## Installation
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Il faut une VOD LCK en local (je l'ai téléchargée avec `yt-dlp`, elle n'est pas dans le repo).
 
 ## Utilisation
 
