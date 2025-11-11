@@ -37,7 +37,7 @@ def icon_templates(portrait):
     for size in ICON_SIZES:
         icon = cv2.resize(inner, (size, size), interpolation=cv2.INTER_AREA)
         mask = np.zeros((size, size), np.uint8)
-        cv2.circle(mask, (size // 2, size // 2), size // 2 - 2, 255, -1)
+        cv2.circle(mask, (size // 2, size // 2), size // 2, 255, -1)
         templates.append((icon, cv2.merge([mask] * 3)))
     return templates
 
