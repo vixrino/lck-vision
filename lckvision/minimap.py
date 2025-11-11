@@ -52,9 +52,7 @@ def score_map(minimap, templates):
         res = cv2.matchTemplate(padded, icon, cv2.TM_CCOEFF_NORMED, mask=mask)
         res = np.nan_to_num(res, nan=-1, posinf=-1, neginf=-1)
         off = PAD - size // 2
-        res = res[off:off + h, off:off + w]
-        ph, pw = res.shape
-        best[:ph, :pw] = np.maximum(best[:ph, :pw], res)
+        best = np.maximum(best, res[off:off + h, off:off + w])
 
     return best
 
