@@ -136,3 +136,20 @@ Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
 
 ## Structure
 
+```
+lckvision/
+  layout.py      coordonnées de l'overlay LCK
+  video.py       lecture des frames
+  portraits.py   extraction des portraits
+  minimap.py     détection des champions sur la minimap
+  background.py  minimap propre (médiane)
+  tracker.py     tracking sur toute la vidéo + lissage
+  zones.py       découpage de la carte
+  fights.py      détection des teamfights
+  report.py      graphes
+  draw.py        dessin des détections
+  cli.py
+tests/
+scripts/
+docs/img/
+```
