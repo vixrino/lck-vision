@@ -3,7 +3,7 @@ from pathlib import Path
 
 import cv2
 
-from . import draw, minimap, portraits, tracker
+from . import background, draw, minimap, portraits, tracker
 from .layout import LCK_2025
 from .video import read_frame
 
@@ -30,6 +30,14 @@ def cmd_frame(args):
     print(f"{len(rows)} champions -> {args.out}")
 
 
+def cmd_background(args):
+    frame = read_frame(args.video, 0)
+    layout = LCK_2025.scaled(frame.shape[1])
+    img = background.clean_minimap(args.video, args.every, layout)
+    cv2.imwrite(args.out, img)
+    print(f"clean minimap -> {args.out}")
+
+
 def main():
     parser = argparse.ArgumentParser(prog="lckvision")
     sub = parser.add_subparsers(required=True)
@@ -49,6 +57,12 @@ def main():
     p.add_argument("--ref", type=float, required=True)
     p.add_argument("-o", "--out", default="output/frame.png")
     p.set_defaults(func=cmd_frame)
+
+    p = sub.add_parser("background")
+    p.add_argument("video")
+    p.add_argument("--every", type=float, default=15)
+    p.add_argument("-o", "--out", default="output/minimap.png")
+    p.set_defaults(func=cmd_background)
 
     args = parser.parse_args()
     args.func(args)
