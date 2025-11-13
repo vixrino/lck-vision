@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import cv2
@@ -6,6 +7,7 @@ import numpy as np
 PAD = 8
 ICON_SIZES = range(11, 14)
 MIN_SCORE = 0.62
+POOL = ThreadPoolExecutor()
 
 
 @dataclass
