@@ -9,9 +9,6 @@ def players():
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
-ROLES = ["top", "jungle", "mid", "adc", "support"]
-
-
 PLAYERS = [(team, role) for team in ["blue", "red"] for role in ROLES]
 
 
