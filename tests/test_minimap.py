@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import pytest
 
 from lckvision.layout import LCK_2025, Rect
 from lckvision.minimap import icon_templates, is_ingame, locate
@@ -47,6 +48,11 @@ def test_black_screen_is_not_ingame():
 def test_layout_scaling():
     assert LCK_2025.scaled(1920, 1080).minimap == Rect(1650, 798, 264, 267)
     assert LCK_2025.scaled(1280, 720) == LCK_2025
+
+
+def test_layout_rejects_other_ratios():
+    with pytest.raises(ValueError):
+        LCK_2025.scaled(1024, 768)
 
 
 def test_background_filters_static_lookalikes():
