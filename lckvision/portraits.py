@@ -2,11 +2,17 @@ import cv2
 
 from .minimap import icon_templates
 
+def players():
+    return [("blue", role) for role in ROLES] + [("red", role) for role in ROLES]
+
+
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
-def players():
-    return [("blue", role) for role in ROLES] + [("red", role) for role in ROLES]
+ROLES = ["top", "jungle", "mid", "adc", "support"]
+
+
+PLAYERS = [(team, role) for team in ["blue", "red"] for role in ROLES]
 
 
 def extract(frame, layout):
