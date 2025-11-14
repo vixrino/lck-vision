@@ -45,8 +45,8 @@ def test_black_screen_is_not_ingame():
 
 
 def test_layout_scaling():
-    assert LCK_2025.scaled(1920).minimap == Rect(1650, 798, 264, 267)
-    assert LCK_2025.scaled(1280) == LCK_2025
+    assert LCK_2025.scaled(1920, 1080).minimap == Rect(1650, 798, 264, 267)
+    assert LCK_2025.scaled(1280, 720) == LCK_2025
 
 
 def test_background_filters_static_lookalikes():
