@@ -2,6 +2,7 @@ import pandas as pd
 
 from . import minimap, portraits
 from .layout import LCK_2025
+from .portraits import PLAYERS
 from .video import iter_frames, read_frame
 from .background import clean_minimap
 
@@ -10,6 +11,13 @@ def load_templates(path, ref_time, layout=LCK_2025):
     ref = read_frame(path, ref_time)
     layout = layout.scaled(ref.shape[1], ref.shape[0])
     return portraits.templates(ref, layout), layout
+
+
+def to_rows(detections):
+    return [
+        {"team": PLAYERS[d.player][0], "role": PLAYERS[d.player][1], "x": d.x, "y": d.y, "score": d.score}
+        for d in detections
+    ]
 
 
 def track(path, ref_time, every=1.0, start=0.0, end=None, layout=LCK_2025):
