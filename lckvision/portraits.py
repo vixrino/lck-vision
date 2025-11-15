@@ -2,10 +2,6 @@ import cv2
 
 from .minimap import icon_templates
 
-def players():
-    return [("blue", role) for role in ROLES] + [("red", role) for role in ROLES]
-
-
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
