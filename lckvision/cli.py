@@ -2,8 +2,9 @@ import argparse
 from pathlib import Path
 
 import cv2
+import pandas as pd
 
-from . import background, draw, minimap, portraits, tracker
+from . import background, draw, minimap, portraits, report, tracker
 from .layout import LCK_2025
 from .video import read_frame
 
@@ -38,6 +39,11 @@ def cmd_background(args):
     print(f"clean minimap -> {args.out}")
 
 
+def cmd_report(args):
+    df = pd.read_csv(args.csv)
+    report.build(df, Path(args.out), cv2.imread(args.background))
+
+
 def main():
     parser = argparse.ArgumentParser(prog="lckvision")
     sub = parser.add_subparsers(required=True)
@@ -63,6 +69,12 @@ def main():
     p.add_argument("--every", type=float, default=15)
     p.add_argument("-o", "--out", default="output/minimap.png")
     p.set_defaults(func=cmd_background)
+
+    p = sub.add_parser("report")
+    p.add_argument("csv")
+    p.add_argument("--background", default="output/minimap.png")
+    p.add_argument("-o", "--out", default="output/report")
+    p.set_defaults(func=cmd_report)
 
     args = parser.parse_args()
     args.func(args)
