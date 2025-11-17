@@ -64,8 +64,24 @@ def team_heatmaps(df, background, path):
     plt.close(fig)
 
 
+def jungle_paths(df, background, path, until=210):
+    fig, ax = plt.subplots(figsize=(5.5, 5.5))
+    show_map(ax, background)
+    early = df[(df.role == "jungle") & (df.game_time <= until)]
+    for team, g in early.groupby("team"):
+        g = g.sort_values("game_time")
+        ax.plot(g.x, g.y, color=TEAM_COLORS[team], lw=2, label=f"{team} jungle")
+        ax.scatter(g.x.iloc[0], g.y.iloc[0], color=TEAM_COLORS[team], s=60, edgecolor="white", lw=2, zorder=3)
+    ax.set_title(f"jungle pathing (0:00 - {until // 60}:{until % 60:02d})", color=TEXT)
+    ax.legend(loc="lower right", frameon=False, labelcolor="white")
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def build(df, out, background):
     out.mkdir(parents=True, exist_ok=True)
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
+    jungle_paths(df, background, out / "jungle_paths.png")
     print(f"report -> {out}")
