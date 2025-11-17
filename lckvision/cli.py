@@ -42,9 +42,8 @@ def cmd_frame(args):
 
 def cmd_background(args):
     frame = read_frame(args.video, 0)
-    layout = LCK_2025.scaled(frame.shape[1])
-    img = background.clean_minimap(args.video, args.every, layout)
-    cv2.imwrite(args.out, img)
+    layout = LCK_2025.scaled(frame.shape[1], frame.shape[0])
+    save_image(args.out, background.clean_minimap(args.video, args.every, layout))
     print(f"clean minimap -> {args.out}")
 
 
