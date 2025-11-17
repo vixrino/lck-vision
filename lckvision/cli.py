@@ -4,13 +4,28 @@ from pathlib import Path
 import cv2
 import pandas as pd
 
-from . import background, draw, minimap, portraits, report, tracker
+from . import background, draw, report, tracker
 from .layout import LCK_2025
 from .video import read_frame
 
+REF_HELP = "timestamp (s) where all 10 portraits are visible"
+BACKGROUND = "output/minimap.png"
+
+
+def load_background(path):
+    img = cv2.imread(path)
+    if img is None:
+        raise SystemExit(f"{path} not found, run `lckvision background` first")
+    return img
+
+
+def save_image(path, img):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(path), img)
+
 
 def cmd_track(args):
-    df = tracker.track(args.video, args.ref, args.every, args.start, args.end)
+    df = tracker.track(args.video, args.ref, load_background(args.background), args.every, args.start, args.end)
     df = tracker.add_game_time(df, args.game_start)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
@@ -18,17 +33,10 @@ def cmd_track(args):
 
 
 def cmd_frame(args):
-    ref = read_frame(args.video, args.ref)
-    frame = read_frame(args.video, args.t)
-    layout = LCK_2025.scaled(frame.shape[1])
-    names = portraits.players()
-    mm = layout.minimap.crop(frame)
-    bg = cv2.imread(args.background) if args.background else None
-    rows = []
-    for d in minimap.locate(mm, portraits.templates(ref, layout), bg):
-        team, role = names[d.player]
-        rows.append({"team": team, "role": role, "x": d.x, "y": d.y})
-    cv2.imwrite(args.out, draw.annotate(mm, rows))
+    templates, layout = tracker.load_templates(args.video, args.ref)
+    mm = layout.minimap.crop(read_frame(args.video, args.t))
+    rows = tracker.detect_frame(mm, templates, load_background(args.background))
+    save_image(args.out, draw.annotate(mm, rows))
     print(f"{len(rows)} champions -> {args.out}")
 
 
