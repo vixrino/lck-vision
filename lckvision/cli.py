@@ -48,8 +48,10 @@ def cmd_background(args):
 
 
 def cmd_report(args):
-    df = tracker.smooth(pd.read_csv(args.csv))
-    report.build(df, Path(args.out), cv2.imread(args.background))
+    df = pd.read_csv(args.csv)
+    if df.empty:
+        raise SystemExit("no detections in csv")
+    report.build(tracker.smooth(df), Path(args.out), load_background(args.background))
 
 
 def main():
