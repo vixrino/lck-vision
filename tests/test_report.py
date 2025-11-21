@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from lckvision import report
+from lckvision.fights import Fight, describe
 from lckvision.portraits import PLAYERS
 
 
@@ -25,3 +26,5 @@ def test_report_writes_every_file(tmp_path):
     }
 
 
+def test_describe_formats_time():
+    assert describe([Fight(125, 135, 0.5, 0.5, 6)])[0]["start"] == "02:05"
