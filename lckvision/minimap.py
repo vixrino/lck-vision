@@ -70,26 +70,26 @@ def nearby(shape, point, radius=12, bonus=0.1):
     return near
 
 
-def locate(minimap, templates_by_player, background=None, min_score=MIN_SCORE, radius=6):
+def locate(minimap, templates_by_player, background=None, previous=(), min_score=MIN_SCORE, radius=4):
     h, w = minimap.shape[:2]
     fg = None if background is None else foreground(minimap, background)
     maps = POOL.map(lambda templates: score_map(minimap, templates), templates_by_player)
+    last_seen = {d.player: (round(d.x * w), round(d.y * h)) for d in previous}
     candidates = []
     for player, scores in enumerate(maps):
         if fg is not None:
             scores[fg < 0.45] = -1
-        _, value, _, (x, y) = cv2.minMaxLoc(scores)
-        candidates.append((value, player, x, y, scores))
+        ranked = scores + nearby(scores.shape, last_seen[player]) if player in last_seen else scores
+        candidates.append((ranked.max(), player, ranked, scores))
 
     taken = np.zeros((h, w), np.uint8)
     found = []
-    for value, player, x, y, scores in sorted(candidates, key=lambda c: -c[0]):
-        if taken[y, x]:
-            scores = np.where(taken > 0, -1, scores).astype(np.float32)
-            _, value, _, (x, y) = cv2.minMaxLoc(scores)
-        if value < min_score:
+    for _, player, ranked, scores in sorted(candidates, key=lambda c: -c[0]):
+        ranked = np.where(taken > 0, -1, ranked).astype(np.float32)
+        _, _, _, (x, y) = cv2.minMaxLoc(ranked)
+        if scores[y, x] < min_score:
             continue
         cv2.circle(taken, (x, y), radius, 1, -1)
-        found.append(Detection(player, x / w, y / h, float(value)))
+        found.append(Detection(player, x / w, y / h, float(scores[y, x])))
 
     return sorted(found, key=lambda d: d.player)
