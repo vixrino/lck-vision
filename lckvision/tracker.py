@@ -23,13 +23,18 @@ def detect_frame(mm, templates, background=None):
     return to_rows(minimap.locate(mm, templates, background))
 
 
-def track(path, ref_time, background, every=1.0, start=0.0, end=None):
+def track(path, ref_time, background, every=1.0, start=0.0, end=None, max_gap=2):
     templates, layout = load_templates(path, ref_time)
-    rows = []
+    rows, previous, last_t = [], [], None
     for t, frame in iter_frames(path, every, start, end):
         mm = layout.minimap.crop(frame)
-        if minimap.is_ingame(mm):
-            rows += [{"t": round(t, 2), **r} for r in detect_frame(mm, templates, background)]
+        if not minimap.is_ingame(mm):
+            continue
+        if last_t is None or t - last_t > max_gap:
+            previous = []
+        previous = minimap.locate(mm, templates, background, previous)
+        last_t = t
+        rows += [{"t": round(t, 2), **r} for r in to_rows(previous)]
     return pd.DataFrame(rows, columns=["t", "team", "role", "x", "y", "score"])
 
 
