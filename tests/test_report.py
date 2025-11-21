@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from lckvision import report
 from lckvision.portraits import PLAYERS
 
 
@@ -12,5 +13,15 @@ def fake_tracks(seconds=300):
             x, y = rng.random(2)
             rows.append({"t": t, "game_time": t, "team": team, "role": role, "x": x, "y": y})
     return pd.DataFrame(rows)
+
+
+def test_report_writes_every_file(tmp_path):
+    background = np.full((178, 176, 3), 90, np.uint8)
+    report.build(fake_tracks(), tmp_path, background)
+    names = {p.name for p in tmp_path.iterdir()}
+    assert names == {
+        "heatmaps_players.png", "heatmaps_teams.png", "jungle_paths.png",
+        "zones.png", "fights.png", "fights.csv",
+    }
 
 
