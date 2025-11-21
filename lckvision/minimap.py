@@ -64,6 +64,12 @@ def foreground(minimap, background, threshold=35):
     return cv2.blur(moved.astype(np.float32), (9, 9))
 
 
+def nearby(shape, point, radius=12, bonus=0.1):
+    near = np.zeros(shape, np.float32)
+    cv2.circle(near, point, radius, bonus, -1)
+    return near
+
+
 def locate(minimap, templates_by_player, background=None, min_score=MIN_SCORE, radius=6):
     h, w = minimap.shape[:2]
     fg = None if background is None else foreground(minimap, background)
