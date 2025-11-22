@@ -59,7 +59,7 @@ def player_heatmaps(df, background, path):
             overlay(ax, df[(df.team == team) & (df.role == role)], team, background)
             ax.set_title(f"{team} {role}", color=TEXT)
     fig.tight_layout()
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=80)
     plt.close(fig)
 
 
