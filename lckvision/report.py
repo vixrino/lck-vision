@@ -5,6 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from . import zones
 from .portraits import ROLES
 
 TEAM_COLORS = {"blue": "#2a6fdb", "red": "#d6453d"}
@@ -79,9 +80,25 @@ def jungle_paths(df, background, path, until=210):
     plt.close(fig)
 
 
+def zone_table(df, path):
+    table = zones.occupancy(df) * 100
+    table.index = [f"{t} {r}" for t, r in table.index]
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.imshow(table.to_numpy(), cmap="Greys", vmin=0, vmax=100, aspect="auto")
+    ax.set_xticks(range(len(table.columns)), table.columns, rotation=30, ha="right")
+    ax.set_yticks(range(len(table.index)), table.index)
+    for (i, j), v in np.ndenumerate(table.to_numpy()):
+        ax.text(j, i, f"{v:.0f}", ha="center", va="center", color="white" if v > 50 else TEXT, fontsize=9)
+    ax.set_title("% of time spent in each zone", color=TEXT)
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def build(df, out, background):
     out.mkdir(parents=True, exist_ok=True)
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
     jungle_paths(df, background, out / "jungle_paths.png")
+    zone_table(df, out / "zones.png")
     print(f"report -> {out}")
