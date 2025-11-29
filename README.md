@@ -24,6 +24,8 @@ Au lieu d'entraîner un modèle pour reconnaître ~170 champions, je prends les 
 
 ![portraits](docs/img/portraits.png)
 
+(les chiffres en bas à gauche c'est le niveau, ils restent dans le template mais ça gêne pas trop)
+
 ### 3. Template matching sur la minimap
 
 Chaque portrait est réduit à la taille d'une icône de minimap (11 à 15 px, on teste plusieurs tailles) avec un masque circulaire, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap.
