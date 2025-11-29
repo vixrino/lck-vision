@@ -14,7 +14,9 @@ Testé sur **T1 vs Gen.G, game 1, LCK 2025 (saison régulière)**, VOD YouTube e
 
 ### 1. Le layout du broadcast
 
-Le broadcast LCK a toujours le même overlay, donc j'ai juste noté les coordonnées de la minimap (en jaune) et des portraits des 10 joueurs (bleu / rouge) pour une vidéo en 1280x720. Pour une autre résolution les rectangles sont mis à l'échelle (`Layout.scaled`).
+Le broadcast LCK a toujours le même overlay, donc j'ai juste noté les coordonnées de la minimap (en jaune) et des portraits des 10 joueurs (bleu / rouge) pour une vidéo en 1280x720. Pour une autre résolution les rectangles sont mis à l'échelle (`Layout.scaled`), il faut juste que la vidéo soit en 16:9.
+
+![layout](docs/img/layout.jpg)
 
 ### 2. Les portraits = les templates
 
