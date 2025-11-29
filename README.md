@@ -28,12 +28,14 @@ Au lieu d'entraîner un modèle pour reconnaître ~170 champions, je prends les 
 
 ### 3. Template matching sur la minimap
 
-Chaque portrait est réduit à la taille d'une icône de minimap (11 à 15 px, on teste plusieurs tailles) avec un masque circulaire, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap.
+Chaque portrait est réduit à la taille d'une icône de minimap (11 à 13 px, on teste plusieurs tailles) avec un masque rond, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap. On garde le meilleur match si le score est au dessus de 0.62.
 
 Problèmes rencontrés :
 - les icônes collées au bord de la minimap n'étaient pas trouvées → padding de la minimap avant le matching
 - deux joueurs pouvaient être détectés au même endroit → on assigne les joueurs du meilleur score au moins bon, et une position prise n'est plus dispo pour les suivants
+- au début mon masque rond était trop petit (rayon - 2 px), sur une icône de 11 px ça ne comparait que ~30 pixels et ça matchait n'importe quoi sur le terrain. Avec le cercle entier c'est beaucoup mieux
 - des faux positifs sur des zones vides de la carte → voir étape 4
+- c'était lent (~9 min pour une game), les 10 `matchTemplate` sont maintenant lancés en parallèle avec un `ThreadPoolExecutor` (OpenCV relâche le GIL) → ~1 min 20
 
 ### 4. Une minimap "propre" avec la médiane
 
