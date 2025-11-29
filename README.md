@@ -4,9 +4,11 @@ Analyse de games LCK (League of Legends) à partir de la vidéo du stream, avec 
 
 Les games pro ne sont pas dispo sur l'API publique de Riot, donc si on veut des stats de position (heatmaps, pathing du jungler, teamfights...) il faut les sortir directement de la vidéo. C'est ce que fait ce projet : il lit la minimap du broadcast LCK image par image et retrouve où est chaque joueur.
 
-Testé sur **T1 vs Gen.G, game 1, LCK 2025 (W10D3)**, VOD YouTube en 720p.
+Testé sur **T1 vs Gen.G, game 1, LCK 2025 (saison régulière)**, VOD YouTube en 720p.
 
-![layout](docs/img/layout.jpg)
+![tracking](docs/img/tracking.gif)
+
+*40 secondes autour du fight au dragon (16:45), accéléré x4. Bleu = T1, rouge = Gen.G.*
 
 ## Comment ça marche
 
