@@ -24,8 +24,9 @@ def cmd_frame(args):
     layout = LCK_2025.scaled(frame.shape[1])
     names = portraits.players()
     mm = layout.minimap.crop(frame)
+    bg = cv2.imread(args.background) if args.background else None
     rows = []
-    for d in minimap.locate(mm, portraits.templates(ref, layout)):
+    for d in minimap.locate(mm, portraits.templates(ref, layout), bg):
         team, role = names[d.player]
         rows.append({"team": team, "role": role, "x": d.x, "y": d.y})
     cv2.imwrite(args.out, draw.annotate(mm, rows))
@@ -62,6 +63,7 @@ def main():
     p.add_argument("video")
     p.add_argument("t", type=float)
     p.add_argument("--ref", type=float, required=True)
+    p.add_argument("--background", help="clean minimap from the background command")
     p.add_argument("-o", "--out", default="output/frame.png")
     p.set_defaults(func=cmd_frame)
 
