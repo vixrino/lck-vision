@@ -23,8 +23,12 @@ def lane_ratio(minimap):
     return lanes.mean()
 
 
+def wall_ratio(minimap):
+    return (cv2.cvtColor(minimap, cv2.COLOR_BGR2HSV)[..., 2] < 45).mean()
+
+
 def is_ingame(minimap):
-    return lane_ratio(minimap) > 0.03
+    return 0.04 < lane_ratio(minimap) < 0.14 and 0.28 < wall_ratio(minimap) < 0.42
 
 
 def icon_templates(portrait):
