@@ -55,10 +55,11 @@ C'est pas parfait : à gauche Oner (l'icône rose dans le rectangle) n'est pas t
 
 - on prend 1 frame par seconde
 - les frames qui ne sont pas en jeu (draft, replays, plans de la salle) sont ignorées en regardant la quantité de "lane" (beige) et de murs (noir) dans la minimap
-- les positions aberrantes sont enlevées avec une médiane glissante sur 5 s
+- quand les icônes se superposent (teamfights) les joueurs s'échangeaient souvent d'une seconde à l'autre. Maintenant on donne un petit bonus (+0.1) au score près de la position de la seconde d'avant
 - tout est sauvegardé dans un CSV : `t, game_time, team, role, x, y, score`
+- au moment du `report`, les positions aberrantes sont enlevées avec une médiane glissante (5 détections par joueur)
 
-Sur la game de test : 1720 frames en jeu, **8.9 joueurs détectés par frame en moyenne**, score médian de 0.90.
+Sur la game de test : 1720 frames en jeu, **8.8 joueurs détectés par frame en moyenne**. Je n'ai pas de vérité terrain, donc pour estimer la qualité je regarde si un joueur est toujours au même endroit (à 8 % de la map près) une seconde avant ou après : c'est le cas pour **95 %** des détections (91 % pendant les fights). Avant le fix du masque et le bonus temporel j'étais à 83 % (76 % en fight).
 
 ## Résultats
 
