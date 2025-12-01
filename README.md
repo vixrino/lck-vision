@@ -65,9 +65,11 @@ Sur la game de test : 1720 frames en jeu, **8.8 joueurs détectés par frame en 
 
 ### Heatmaps par joueur
 
+Bleu = T1 (Doran, Oner, Faker, Gumayusi, Keria), rouge = Gen.G (Kiin, Canyon, Chovy, Ruler, Duro).
+
 ![heatmaps](docs/img/heatmaps_players.png)
 
-On voit bien les rôles : les tops en top lane, les mids sur l'axe du milieu, les junglers dans leur jungle. Le support de Gen.G (Duro) passe beaucoup de temps dans la rivière côté bot.
+On voit bien les rôles pour Gen.G : Kiin en top lane, Canyon dans sa jungle, Chovy au mid, Duro autour de la rivière côté bot. Côté T1 c'est plus dispersé, et le point bleu à gauche chez Doran et Oner c'est sûrement un faux positif qui revient souvent au même endroit.
 
 ### Heatmaps par équipe
 
