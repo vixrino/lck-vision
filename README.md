@@ -45,9 +45,11 @@ Si on prend la médiane de la minimap sur toute la game (une image toutes les 15
 
 Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève la plupart des faux positifs.
 
-Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
+Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G, le rectangle blanc c'est la caméra) :
 
 ![detection](docs/img/detection.jpg)
+
+C'est pas parfait : à gauche Oner (l'icône rose dans le rectangle) n'est pas trouvé et le cercle "jungle" bleu est sur le mid de Gen.G, à droite le support bleu est sur une zone vide. Ici c'est frame par frame, pendant le tracking c'est un peu mieux grâce à l'étape 5.
 
 ### 5. Tracking
 
