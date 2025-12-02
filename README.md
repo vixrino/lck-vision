@@ -89,6 +89,8 @@ La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec 
 
 ![zones](docs/img/zones.png)
 
+Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc après la phase de lane tout le monde finit dedans (les deux ADC ~30 %). Keria à 47 % dans la jungle bleue c'est en partie vrai (wards, roams) mais il y a sûrement aussi des erreurs de détection.
+
 ### Teamfights
 
 Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les secondes consécutives sont regroupées.
