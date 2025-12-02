@@ -79,7 +79,7 @@ Les deux équipes passent le plus de temps autour du mid.
 
 ### Pathing des junglers
 
-Le début de la game (de 1:30, quand les camps apparaissent, à 3:30). Oner (bleu) commence en bas de sa jungle et remonte vers le top, Canyon (rouge) fait pareil de son côté.
+Le début de la game, de 1:30 (apparition des camps) à 3:30. Oner (bleu) commence en bas de sa jungle et remonte vers le top, Canyon (rouge) fait pareil de son côté.
 
 ![jungle](docs/img/jungle_paths.png)
 
