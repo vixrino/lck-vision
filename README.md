@@ -123,21 +123,28 @@ Il faut une VOD LCK en local (je l'ai téléchargée avec `yt-dlp`, elle n'est p
 ## Utilisation
 
 ```bash
-# minimap propre (médiane)
+# 1. minimap propre (médiane), sauvegardée dans output/minimap.png
 python -m lckvision background data/game.mp4
 
-# tracking : --ref = un moment où les 10 portraits sont visibles
-#            --game-start = moment de la vidéo où le timer est à 0:00
-python -m lckvision track data/game.mp4 --ref 600 --game-start 339 -o output/raw.csv
+# 2. tracking : --ref = un moment où les 10 portraits sont visibles
+#               --game-start = moment de la vidéo où le timer est à 0:00
+python -m lckvision track data/game.mp4 --ref 600 --game-start 339
 
-# graphes
-python -m lckvision report output/raw.csv -o output/report
+# 3. graphes dans output/report
+python -m lckvision report output/raw.csv
 
 # vérifier la détection sur une frame
-python -m lckvision frame data/game.mp4 900 --ref 600 --background output/minimap.png
+python -m lckvision frame data/game.mp4 900 --ref 600
 ```
 
-Les images du README sont faites avec `scripts/make_figures.py`.
+Les images du README :
+
+```bash
+PYTHONPATH=. python scripts/make_figures.py data/game.mp4 600 docs/img 900 1200
+PYTHONPATH=. python scripts/make_gif.py data/game.mp4 output/raw.csv 1325 1365 docs/img/tracking.gif
+```
+
+Les graphes viennent de la commande `report`.
 
 ## Tests
 
