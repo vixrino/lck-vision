@@ -93,11 +93,22 @@ Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc aprè
 
 ### Teamfights
 
-Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les secondes consécutives sont regroupées.
+Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les détections espacées de moins de 6 s sont regroupées et je garde seulement les fights d'au moins 4 s.
 
 ![fights](docs/img/fights.png)
 
-J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:42 c'est bien le 5v5 au dragon.
+| début | durée (s) | joueurs vus | zone |
+|---|---|---|---|
+| 16:45 | 16 | 6 | river |
+| 17:48 | 6 | 4 | mid |
+| 18:24 | 6 | 4 | river |
+| 20:54 | 6 | 7 | blue jungle |
+| 22:15 | 15 | 5 | red jungle |
+| 23:47 | 8 | 6 | red jungle |
+| 24:40 | 5 | 5 | blue jungle |
+| 27:12 | 11 | 5 | blue jungle |
+
+J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Les petits fights du début de game (2v2 bot) ne sont pas détectés.
 
 ## Installation
 
