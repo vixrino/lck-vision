@@ -30,6 +30,8 @@ def iter_frames(path, every=1.0, start=0.0, end=None):
 
 def read_frame(path, t):
     cap = cv2.VideoCapture(str(path))
+    if not cap.isOpened():
+        raise FileNotFoundError(path)
     cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)
     ok, frame = cap.read()
     cap.release()
