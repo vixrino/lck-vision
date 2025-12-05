@@ -2,7 +2,7 @@ import cv2
 import numpy as np
 import pytest
 
-from lckvision.video import iter_frames
+from lckvision.video import iter_frames, read_frame
 
 
 @pytest.fixture
@@ -21,3 +21,6 @@ def test_timestamps_match_frames(video):
     assert [round(f.mean() / 5) for _, f in frames] == [20, 30, 40]
 
 
+def test_missing_video():
+    with pytest.raises(FileNotFoundError):
+        read_frame("missing.mp4", 0)
