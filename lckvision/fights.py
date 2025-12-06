@@ -52,6 +52,12 @@ def detect(df, max_gap=6, min_duration=4):
     return [f for f in fights if f.duration >= min_duration]
 
 
+def clock(seconds):
+    sign = "-" if seconds < 0 else ""
+    minutes, seconds = divmod(int(abs(seconds)), 60)
+    return f"{sign}{minutes:02d}:{seconds:02d}"
+
+
 def describe(fights):
     return [
         {
