@@ -99,7 +99,7 @@ Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 
 
 | début | durée (s) | joueurs vus | zone |
 |---|---|---|---|
-| 16:45 | 16 | 6 | river |
+| 16:45 | 16 | 6 | red jungle |
 | 17:48 | 6 | 4 | mid |
 | 18:24 | 6 | 4 | river |
 | 20:54 | 6 | 7 | blue jungle |
