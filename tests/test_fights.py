@@ -31,3 +31,5 @@ def test_detect_merges_consecutive_seconds():
     assert len(found) == 1
     assert found[0].start == 100
     assert found[0].end == 109
+
+
