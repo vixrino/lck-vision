@@ -12,7 +12,7 @@ from .video import read_frame
 def cmd_track(args):
     df = tracker.track(args.video, args.ref, args.every, args.start, args.end)
     df = tracker.smooth(df)
-    df = tracker.add_game_time(df)
+    df = tracker.add_game_time(df, args.game_start)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
     print(f"{len(df)} detections -> {args.out}")
@@ -56,6 +56,7 @@ def main():
     p.add_argument("--every", type=float, default=1.0)
     p.add_argument("--start", type=float, default=0.0)
     p.add_argument("--end", type=float)
+    p.add_argument("--game-start", type=float, help="timestamp (s) where the in-game clock shows 0:00")
     p.add_argument("-o", "--out", default="output/tracks.csv")
     p.set_defaults(func=cmd_track)
 
