@@ -1,6 +1,6 @@
 import pandas as pd
 
-from lckvision.fights import detect, fight_at
+from lckvision.fights import clock, detect, fight_at
 
 
 def snapshot(t, positions):
@@ -41,3 +41,6 @@ def test_fight_zone_is_taken_at_the_peak():
     assert (round(fight.x, 1), round(fight.y, 1)) == (0.5, 0.5)
 
 
+def test_clock():
+    assert clock(-5) == "-00:05"
+    assert clock(605.7) == "10:05"
