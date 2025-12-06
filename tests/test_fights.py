@@ -33,3 +33,11 @@ def test_detect_merges_consecutive_seconds():
     assert found[0].end == 109
 
 
+def test_fight_zone_is_taken_at_the_peak():
+    small = [("blue", 0.2, 0.8), ("blue", 0.22, 0.8), ("red", 0.2, 0.82), ("red", 0.22, 0.82)]
+    df = pd.concat([snapshot(t, small) for t in range(100, 103)] + [snapshot(t, GROUPED + GROUPED[:2]) for t in range(103, 106)])
+    fight = detect(df)[0]
+    assert fight.size == 6
+    assert (round(fight.x, 1), round(fight.y, 1)) == (0.5, 0.5)
+
+
