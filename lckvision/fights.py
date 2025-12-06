@@ -61,7 +61,7 @@ def clock(seconds):
 def describe(fights):
     return [
         {
-            "start": f"{int(f.start // 60):02d}:{int(f.start % 60):02d}",
+            "start": clock(f.start),
             "duration": int(f.duration),
             "players": f.size,
             "zone": zone(f.x, f.y),
