@@ -6,7 +6,9 @@ import numpy as np
 
 PAD = 8
 ICON_SIZES = range(11, 14)
-MIN_SCORE = 0.62
+MIN_SCORE = 0.72
+KEEP_SCORE = 0.62
+PRIOR_RADIUS = 12
 POOL = ThreadPoolExecutor()
 
 
