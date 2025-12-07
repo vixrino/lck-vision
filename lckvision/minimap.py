@@ -35,6 +35,15 @@ def is_ingame(minimap):
     return 0.04 < lane_ratio(minimap) < 0.14 and 0.28 < wall_ratio(minimap) < 0.42
 
 
+def remove_camera(minimap):
+    white = (minimap.min(axis=2) > 170).astype(np.uint8)
+    lines = cv2.morphologyEx(white, cv2.MORPH_OPEN, np.ones((1, 15), np.uint8))
+    lines |= cv2.morphologyEx(white, cv2.MORPH_OPEN, np.ones((15, 1), np.uint8))
+    if not lines.any():
+        return minimap
+    return cv2.inpaint(minimap, cv2.dilate(lines, np.ones((3, 3), np.uint8)), 2, cv2.INPAINT_TELEA)
+
+
 def icon_templates(portrait):
     inner = portrait[3:-3, 3:-3]
     templates = []
