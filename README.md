@@ -108,7 +108,7 @@ Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 
 | 24:40 | 5 | 5 | blue jungle |
 | 27:12 | 11 | 5 | blue jungle |
 
-J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Les petits fights du début de game (2v2 bot) ne sont pas détectés.
+J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Il est classé "red jungle" parce que le fight part de la fosse et se finit dans la jungle de Gen.G juste à côté : la zone est prise au moment où il y a le plus de joueurs, avant je prenais la première seconde et ça donnait "river". Les petits fights du début de game (2v2 bot) ne sont pas détectés.
 
 ## Installation
 
