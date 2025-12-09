@@ -80,3 +80,14 @@ def test_background_filters_static_lookalikes():
     assert abs(found[0].x * 176 - 130) <= 1
 
 
+def test_weak_match_is_kept_only_near_the_last_position():
+    minimap = np.full((178, 176, 3), 40, np.uint8)
+    portrait = fake_portrait(9)
+    paste_icon(minimap, portrait, 60, 90)
+    templates = [icon_templates(portrait)]
+    previous = [Detection(0, 62 / 176, 90 / 178, 0.9)]
+
+    assert locate(minimap, templates, min_score=1.1, keep_score=0.5) == []
+    assert len(locate(minimap, templates, previous=previous, min_score=1.1, keep_score=0.5)) == 1
+
+
