@@ -78,3 +78,5 @@ def test_background_filters_static_lookalikes():
 
     assert len(found) == 1
     assert abs(found[0].x * 176 - 130) <= 1
+
+
