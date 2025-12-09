@@ -81,7 +81,8 @@ def nearby(shape, point, radius=PRIOR_RADIUS, bonus=0.1):
     return near
 
 
-def locate(minimap, templates_by_player, background=None, previous=(), min_score=MIN_SCORE, radius=4):
+def locate(minimap, templates_by_player, background=None, previous=(), min_score=MIN_SCORE, keep_score=KEEP_SCORE, radius=4):
+    minimap = remove_camera(minimap)
     h, w = minimap.shape[:2]
     fg = None if background is None else foreground(minimap, background)
     maps = POOL.map(lambda templates: score_map(minimap, templates), templates_by_player)
@@ -98,7 +99,9 @@ def locate(minimap, templates_by_player, background=None, previous=(), min_score
     for _, player, ranked, scores in sorted(candidates, key=lambda c: -c[0]):
         ranked = np.where(taken > 0, -1, ranked).astype(np.float32)
         _, _, _, (x, y) = cv2.minMaxLoc(ranked)
-        if scores[y, x] < min_score:
+        last = last_seen.get(player)
+        followed = last is not None and np.hypot(x - last[0], y - last[1]) <= PRIOR_RADIUS
+        if scores[y, x] < (keep_score if followed else min_score):
             continue
         cv2.circle(taken, (x, y), radius, 1, -1)
         found.append(Detection(player, x / w, y / h, float(scores[y, x])))
