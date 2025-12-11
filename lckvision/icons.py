@@ -1,0 +1,5 @@
+RADIUS = 7
+SIZE = 2 * RADIUS + 1
+LEARN_SCORE = 0.8
+
+
