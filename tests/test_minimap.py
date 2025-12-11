@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from lckvision.layout import LCK_2025, Rect
-from lckvision.minimap import Detection, icon_templates, is_ingame, locate
+from lckvision.minimap import Detection, icon_templates, is_ingame, locate, remove_camera
 
 
 def fake_portrait(seed):
@@ -91,3 +91,14 @@ def test_weak_match_is_kept_only_near_the_last_position():
     assert len(locate(minimap, templates, previous=previous, min_score=1.1, keep_score=0.5)) == 1
 
 
+def test_camera_rectangle_is_removed():
+    minimap = np.full((178, 176, 3), 40, np.uint8)
+    portrait = fake_portrait(4)
+    paste_icon(minimap, portrait, 80, 80)
+    clean = minimap.copy()
+    cv2.rectangle(minimap, (20, 20), (150, 120), (255, 255, 255), 1)
+
+    out = remove_camera(minimap)
+
+    assert np.abs(out.astype(int) - clean).max() < 30
+    assert np.array_equal(out[74:87, 74:87], clean[74:87, 74:87])
