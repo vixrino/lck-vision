@@ -37,3 +37,10 @@ def learn(path, templates, layout, background, every=10, n=40):
     return icons
 
 
+def templates(icons):
+    mask = np.zeros((SIZE, SIZE), np.uint8)
+    cv2.circle(mask, (RADIUS, RADIUS), RADIUS, 255, -1)
+    mask = cv2.merge([mask] * 3)
+    return [[(icon, mask)] for icon in icons]
+
+
