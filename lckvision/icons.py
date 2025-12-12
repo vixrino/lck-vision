@@ -48,3 +48,8 @@ def save(icons, path):
     cv2.imwrite(str(path), cv2.hconcat(icons))
 
 
+def load(path):
+    strip = cv2.imread(str(path))
+    if strip is None:
+        raise SystemExit(f"{path} not found, run `lckvision icons` first")
+    return [strip[:, i * SIZE:(i + 1) * SIZE] for i in range(strip.shape[1] // SIZE)]
