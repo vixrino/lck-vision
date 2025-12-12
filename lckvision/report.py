@@ -24,14 +24,19 @@ plt.rcParams.update({
 })
 
 
-def density(df, bins=48, blur=2.5):
+def density(df, bins=64, blur=2.0):
     hist, _, _ = np.histogram2d(df["y"], df["x"], bins=bins, range=[[0, 1], [0, 1]])
     hist = cv2.GaussianBlur(hist, (0, 0), blur)
     return hist / hist.max() if hist.max() > 0 else hist
 
 
+def faded(background):
+    gray = cv2.cvtColor(cv2.cvtColor(background, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2RGB)
+    return cv2.addWeighted(gray, 0.8, cv2.cvtColor(background, cv2.COLOR_BGR2RGB), 0.2, 0)
+
+
 def show_map(ax, background):
-    ax.imshow(cv2.cvtColor(background, cv2.COLOR_BGR2RGB), extent=[0, 1, 1, 0])
+    ax.imshow(faded(background), extent=[0, 1, 1, 0])
     ax.set_xticks([])
     ax.set_yticks([])
     for spine in ax.spines.values():
@@ -40,8 +45,10 @@ def show_map(ax, background):
 
 def overlay(ax, df, team, background):
     show_map(ax, background)
-    heat = np.ma.masked_less(density(df), 0.08)
-    ax.imshow(heat, extent=[0, 1, 1, 0], cmap=TEAM_CMAPS[team], alpha=0.75, vmin=0, vmax=1)
+    heat = cv2.resize(density(df), (256, 256), interpolation=cv2.INTER_CUBIC).clip(0, 1)
+    rgba = plt.get_cmap(TEAM_CMAPS[team])(0.35 + 0.65 * heat)
+    rgba[..., 3] = (heat * 1.6).clip(0, 0.85)
+    ax.imshow(rgba, extent=[0, 1, 1, 0])
 
 
 def player_heatmaps(df, background, path):
@@ -82,7 +89,8 @@ def jungle_paths(df, background, path, until=210):
 
 
 def zone_table(df, path):
-    table = zones.occupancy(df) * 100
+    order = [(team, role) for team in ["blue", "red"] for role in ROLES]
+    table = zones.occupancy(df).reindex(order) * 100
     table.index = [f"{t} {r}" for t, r in table.index]
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.imshow(table.to_numpy(), cmap="Greys", vmin=0, vmax=100, aspect="auto")
