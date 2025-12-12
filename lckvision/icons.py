@@ -44,3 +44,7 @@ def templates(icons):
     return [[(icon, mask)] for icon in icons]
 
 
+def save(icons, path):
+    cv2.imwrite(str(path), cv2.hconcat(icons))
+
+
