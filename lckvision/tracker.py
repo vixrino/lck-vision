@@ -23,6 +23,11 @@ def detect_frame(mm, templates, background=None):
     return to_rows(minimap.locate(mm, templates, background))
 
 
+def video_layout(path, layout=LCK_2025):
+    frame = read_frame(path, 0)
+    return layout.scaled(frame.shape[1], frame.shape[0])
+
+
 def track(path, ref_time, background, every=1.0, start=0.0, end=None, max_gap=2):
     templates, layout = load_templates(path, ref_time)
     rows, previous, last_t = [], [], None
