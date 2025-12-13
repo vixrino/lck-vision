@@ -14,3 +14,10 @@ def test_median_icon_ignores_one_bad_patch():
     assert (icons.median_icon([good, good, bad]) == 100).all()
 
 
+def test_save_and_load(tmp_path):
+    learned = [np.full((icons.SIZE, icons.SIZE, 3), 20 * i, np.uint8) for i in range(10)]
+    icons.save(learned, tmp_path / "icons.png")
+    loaded = icons.load(tmp_path / "icons.png")
+    assert len(loaded) == 10
+    assert all(np.array_equal(a, b) for a, b in zip(learned, loaded))
+    assert len(icons.templates(loaded)[3]) == 1
