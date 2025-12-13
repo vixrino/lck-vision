@@ -28,8 +28,8 @@ def video_layout(path, layout=LCK_2025):
     return layout.scaled(frame.shape[1], frame.shape[0])
 
 
-def track(path, ref_time, background, every=1.0, start=0.0, end=None, max_gap=2):
-    templates, layout = load_templates(path, ref_time)
+def track(path, templates, background, every=1.0, start=0.0, end=None, max_gap=2):
+    layout = video_layout(path)
     rows, previous, last_t = [], [], None
     for t, frame in iter_frames(path, every, start, end):
         mm = layout.minimap.crop(frame)
