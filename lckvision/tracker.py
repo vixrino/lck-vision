@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 from . import minimap, portraits
@@ -52,6 +53,22 @@ def smooth(df, window=5, max_dist=0.12):
         dist = ((g[["x", "y"]] - median) ** 2).sum(axis=1) ** 0.5
         out.append(g[dist <= max_dist])
     return pd.concat(out).sort_values(["t", "team", "role"]).reset_index(drop=True)
+
+
+def fill_gaps(df, max_gap=3):
+    if df.empty:
+        return df
+    grid = np.sort(df["t"].unique())
+    offset = (df["t"] - df["game_time"]).iloc[0]
+    out = []
+    for (team, role), g in df.groupby(["team", "role"]):
+        g = g.drop_duplicates("t").set_index("t").reindex(grid)
+        seen = pd.Series(np.where(g["x"].notna(), g.index, np.nan), index=g.index)
+        gap = seen.bfill() - seen.ffill()
+        g[["x", "y"]] = g[["x", "y"]].interpolate(method="index", limit_area="inside")
+        g = g[g["x"].notna() & (gap <= max_gap)].assign(team=team, role=role)
+        out.append(g.reset_index().assign(game_time=lambda d: d["t"] - offset))
+    return pd.concat(out)[df.columns].sort_values(["t", "team", "role"]).reset_index(drop=True)
 
 
 def add_game_time(df, game_start=None):
