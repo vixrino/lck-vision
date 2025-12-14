@@ -73,15 +73,22 @@ def team_heatmaps(df, background, path):
     plt.close(fig)
 
 
-def jungle_paths(df, background, path, until=210):
+def segments(g, max_gap=3, max_jump=0.1):
+    jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
+    breaks = ((g["game_time"].diff() > max_gap) | (jump > max_jump)).cumsum()
+    return [part for _, part in g.groupby(breaks)]
+
+
+def jungle_paths(df, background, path, start=90, until=210):
     fig, ax = plt.subplots(figsize=(5.5, 5.5))
     show_map(ax, background)
-    early = df[(df.role == "jungle") & (df.game_time <= until)]
+    early = df[(df.role == "jungle") & df.game_time.between(start, until)]
     for team, g in early.groupby("team"):
         g = g.sort_values("game_time")
-        ax.plot(g.x, g.y, color=TEAM_COLORS[team], lw=2, label=f"{team} jungle")
+        for i, part in enumerate(segments(g)):
+            ax.plot(part.x, part.y, color=TEAM_COLORS[team], lw=2, label=f"{team} jungle" if i == 0 else None)
         ax.scatter(g.x.iloc[0], g.y.iloc[0], color=TEAM_COLORS[team], s=60, edgecolor="white", lw=2, zorder=3)
-    ax.set_title(f"jungle pathing (0:00 - {until // 60}:{until % 60:02d})", color=TEXT)
+    ax.set_title(f"jungle pathing ({start // 60}:{start % 60:02d} - {until // 60}:{until % 60:02d})", color=TEXT)
     ax.legend(loc="lower right", frameon=False, labelcolor="white")
     fig.tight_layout()
     fig.savefig(path, dpi=110)
@@ -106,9 +113,9 @@ def zone_table(df, path):
 
 def fight_timeline(found, length, path):
     fig, ax = plt.subplots(figsize=(10, 2.4))
-    for f in found:
+    for i, f in enumerate(found):
         ax.barh(0, f.duration, left=f.start, height=0.5, color="#555555")
-        ax.text(f.start + f.duration / 2, 0.38, zones.zone(f.x, f.y), ha="center", fontsize=8, color=TEXT, rotation=40)
+        ax.text(f.start + f.duration / 2, 0.4 + 0.45 * (i % 2), zones.zone(f.x, f.y), ha="center", fontsize=8, color=TEXT)
     ticks = np.arange(0, length + 1, 300)
     ax.set_xticks(ticks, [f"{int(t // 60)}:00" for t in ticks])
     ax.set_yticks([])
