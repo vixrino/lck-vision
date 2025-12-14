@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from .portraits import PLAYERS
 
 EARLY = 14 * 60
 LANES = ["top", "mid", "bot"]
@@ -29,5 +30,25 @@ def nearest_teammate(df):
         np.fill_diagonal(dist, np.inf)
         out[g.index] = dist.min(axis=1)
     return out
+
+
+def player_stats(df):
+    df = df.assign(
+        enemy_half=~own_half(df["team"].to_numpy(), df["x"].to_numpy(), df["y"].to_numpy()),
+        teammate=nearest_teammate(df),
+    )
+    frames = df["game_time"].nunique()
+    rows = []
+    for team, role in PLAYERS:
+        g = df[(df.team == team) & (df.role == role)]
+        rows.append({
+            "team": team,
+            "role": role,
+            "seen": round(100 * len(g) / frames) if frames else 0,
+            "distance": round(100 * distance_per_minute(g), 1) if len(g) else 0.0,
+            "enemy_half": round(100 * g["enemy_half"].mean()) if len(g) else 0,
+            "teammate": round(100 * g["teammate"].mean(), 1) if g["teammate"].notna().any() else None,
+        })
+    return pd.DataFrame(rows)
 
 
