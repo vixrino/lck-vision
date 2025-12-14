@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 
 
 EARLY = 14 * 60
@@ -16,5 +17,17 @@ def distance_per_minute(g, max_gap=3, max_speed=0.06):
     ok = (dt <= max_gap) & (step <= max_speed * dt)
     minutes = dt[ok].sum() / 60
     return step[ok].sum() / minutes if minutes > 0 else 0.0
+
+
+def nearest_teammate(df):
+    out = pd.Series(np.nan, index=df.index)
+    for _, g in df.groupby(["game_time", "team"]):
+        if len(g) < 2:
+            continue
+        pos = g[["x", "y"]].to_numpy()
+        dist = np.hypot(*(pos[:, None] - pos[None]).transpose(2, 0, 1))
+        np.fill_diagonal(dist, np.inf)
+        out[g.index] = dist.min(axis=1)
+    return out
 
 
