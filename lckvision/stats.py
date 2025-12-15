@@ -61,3 +61,10 @@ def nearest_lane(x, y, max_dist=0.12):
     return lane if dist[lane] < max_dist else None
 
 
+def jungle_presence(df, until=EARLY):
+    early = df[(df.role == "jungle") & df.game_time.between(0, until)]
+    table = pd.DataFrame(0.0, index=["blue", "red"], columns=LANES)
+    for team, g in early.groupby("team"):
+        lanes = pd.Series([nearest_lane(x, y) for x, y in zip(g.x, g.y)], dtype=object)
+        table.loc[team] = (lanes.value_counts() / len(g) * 100).reindex(LANES, fill_value=0)
+    return table.round(1)
