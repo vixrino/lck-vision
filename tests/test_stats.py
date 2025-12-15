@@ -25,3 +25,11 @@ def test_distance_ignores_teleports():
     assert stats.distance_per_minute(g) == pytest.approx(0.03 * 60 / 3)
 
 
+def test_nearest_lane():
+    assert stats.nearest_lane(0.05, 0.5) == "top"
+    assert stats.nearest_lane(0.5, 0.5) == "mid"
+    assert stats.nearest_lane(0.6, 0.95) == "bot"
+    assert stats.nearest_lane(0.25, 0.45) is None
+    assert stats.nearest_lane(0.05, 0.95) is None
+
+
