@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from .portraits import PLAYERS
+from .zones import zone
 
 EARLY = 14 * 60
 LANES = ["top", "mid", "bot"]
@@ -50,5 +51,13 @@ def player_stats(df):
             "teammate": round(100 * g["teammate"].mean(), 1) if g["teammate"].notna().any() else None,
         })
     return pd.DataFrame(rows)
+
+
+def nearest_lane(x, y, max_dist=0.12):
+    if zone(x, y) in ("blue base", "red base"):
+        return None
+    dist = {"top": min(x, y), "mid": abs(x + y - 1) / 2 ** 0.5, "bot": min(1 - x, 1 - y)}
+    lane = min(dist, key=dist.get)
+    return lane if dist[lane] < max_dist else None
 
 
