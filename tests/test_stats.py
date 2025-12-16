@@ -33,3 +33,13 @@ def test_nearest_lane():
     assert stats.nearest_lane(0.05, 0.95) is None
 
 
+def test_jungle_presence():
+    df = pd.concat([
+        walk("blue", "jungle", [0.05] * 5 + [0.3] * 5, y=0.5),
+        walk("red", "jungle", [0.5] * 10, y=0.5),
+    ])
+    table = stats.jungle_presence(df)
+    assert table.loc["blue", "top"] == 50
+    assert table.loc["red", "mid"] == 100
+
+
