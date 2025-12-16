@@ -43,3 +43,8 @@ def test_jungle_presence():
     assert table.loc["red", "mid"] == 100
 
 
+def test_player_stats_has_every_player():
+    df = walk("blue", "mid", [0.1, 0.12, 0.14])
+    table = stats.player_stats(df)
+    assert len(table) == 10
+    assert table.set_index(["team", "role"]).loc[("blue", "mid"), "seen"] == 100
