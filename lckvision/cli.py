@@ -34,7 +34,8 @@ def cmd_icons(args):
 
 
 def cmd_track(args):
-    df = tracker.track(args.video, args.ref, load_background(args.background), args.every, args.start, args.end)
+    templates = icons.templates(icons.load(args.icons))
+    df = tracker.track(args.video, templates, load_background(args.background), args.every, args.start, args.end)
     df = tracker.add_game_time(df, args.game_start)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
