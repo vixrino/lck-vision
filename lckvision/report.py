@@ -90,6 +90,22 @@ def phase_heatmaps(df, background, path):
     plt.close(fig)
 
 
+def jungle_chart(table, path):
+    fig, ax = plt.subplots(figsize=(6, 3.4))
+    x = np.arange(len(table.columns))
+    for i, team in enumerate(table.index):
+        bars = ax.bar(x + (i - 0.5) * 0.38, table.loc[team], 0.36, color=TEAM_COLORS[team], label=f"{team} jungle")
+        ax.bar_label(bars, fmt="%.0f%%", fontsize=8, color=TEXT, padding=2)
+    ax.set_xticks(x, [f"near {lane}" for lane in table.columns])
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.legend(frameon=False)
+    ax.set_title("jungler time near each lane (0-14 min)", color=TEXT, loc="left")
+    fig.tight_layout()
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def segments(g, max_gap=3, max_jump=0.1):
     jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
     breaks = ((g["game_time"].diff() > max_gap) | (jump > max_jump)).cumsum()
