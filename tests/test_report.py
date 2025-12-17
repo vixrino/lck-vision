@@ -22,7 +22,8 @@ def test_report_writes_every_file(tmp_path):
     names = {p.name for p in tmp_path.iterdir()}
     assert names == {
         "heatmaps_players.png", "heatmaps_teams.png", "jungle_paths.png",
-        "zones.png", "fights.png", "fights.csv",
+        "heatmaps_phases.png", "zones.png", "jungle_presence.png",
+        "players.csv", "fights.png", "fights.csv", "summary.json",
     }
 
 

@@ -1,3 +1,5 @@
+import json
+
 import cv2
 import matplotlib
 
@@ -6,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from . import fights, zones
+from . import fights, stats, zones
 from .portraits import ROLES
 
 TEAM_COLORS = {"blue": "#2a6fdb", "red": "#d6453d"}
@@ -166,9 +168,23 @@ def build(df, out, background):
     player_heatmaps(df, background, out / "heatmaps_players.png")
     team_heatmaps(df, background, out / "heatmaps_teams.png")
     jungle_paths(df, background, out / "jungle_paths.png")
+    phase_heatmaps(df, background, out / "heatmaps_phases.png")
     zone_table(df, out / "zones.png")
+    presence = stats.jungle_presence(df)
+    jungle_chart(presence, out / "jungle_presence.png")
+
+    players = stats.player_stats(df)
+    players.to_csv(out / "players.csv", index=False)
 
     found = fights.detect(df)
     fight_timeline(found, df.game_time.max(), out / "fights.png")
     pd.DataFrame(fights.describe(found)).to_csv(out / "fights.csv", index=False)
+
+    summary = {
+        "length": round(float(df.game_time.max())),
+        "players": players.to_dict("records"),
+        "jungle_presence": presence.to_dict("index"),
+        "fights": fights.describe(found),
+    }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2))
     print(f"report -> {out} ({len(found)} fights)")
