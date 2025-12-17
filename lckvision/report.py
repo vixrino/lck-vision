@@ -76,6 +76,20 @@ def team_heatmaps(df, background, path):
 PHASES = [("0-14 min", 0, 14 * 60), ("14-25 min", 14 * 60, 25 * 60), ("25 min+", 25 * 60, None)]
 
 
+def phase_heatmaps(df, background, path):
+    fig, axes = plt.subplots(2, 3, figsize=(10.5, 7.2))
+    for row, team in enumerate(["blue", "red"]):
+        for col, (name, start, end) in enumerate(PHASES):
+            g = df[(df.team == team) & (df.game_time >= start)]
+            if end is not None:
+                g = g[g.game_time < end]
+            overlay(axes[row, col], g, team, background)
+            axes[row, col].set_title(f"{team} side, {name}", color=TEXT)
+    fig.tight_layout()
+    fig.savefig(path, dpi=80)
+    plt.close(fig)
+
+
 def segments(g, max_gap=3, max_jump=0.1):
     jump = (g[["x", "y"]].diff() ** 2).sum(axis=1) ** 0.5
     breaks = ((g["game_time"].diff() > max_gap) | (jump > max_jump)).cumsum()
