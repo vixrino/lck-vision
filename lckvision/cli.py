@@ -4,12 +4,13 @@ from pathlib import Path
 import cv2
 import pandas as pd
 
-from . import background, draw, report, tracker
-from .layout import LCK_2025
+from . import background, draw, icons, report, tracker
 from .video import read_frame
+from .layout import LCK_2025
 
 REF_HELP = "timestamp (s) where all 10 portraits are visible"
 BACKGROUND = "output/minimap.png"
+ICONS = "output/icons.png"
 
 
 def load_background(path):
@@ -22,6 +23,14 @@ def load_background(path):
 def save_image(path, img):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(path), img)
+
+
+def cmd_icons(args):
+    templates, layout = tracker.load_templates(args.video, args.ref)
+    learned = icons.learn(args.video, templates, layout, load_background(args.background), args.every)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    icons.save(learned, args.out)
+    print(f"{len(learned)} icons -> {args.out}")
 
 
 def cmd_track(args):
