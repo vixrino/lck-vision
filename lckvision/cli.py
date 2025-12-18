@@ -43,7 +43,8 @@ def cmd_track(args):
 
 
 def cmd_frame(args):
-    templates, layout = tracker.load_templates(args.video, args.ref)
+    templates = icons.templates(icons.load(args.icons))
+    layout = tracker.video_layout(args.video)
     mm = layout.minimap.crop(read_frame(args.video, args.t))
     rows = tracker.detect_frame(mm, templates, load_background(args.background))
     save_image(args.out, draw.annotate(mm, rows))
