@@ -6,7 +6,6 @@ import pandas as pd
 
 from . import background, draw, icons, report, tracker
 from .video import read_frame
-from .layout import LCK_2025
 
 REF_HELP = "timestamp (s) where all 10 portraits are visible"
 BACKGROUND = "output/minimap.png"
@@ -52,8 +51,7 @@ def cmd_frame(args):
 
 
 def cmd_background(args):
-    frame = read_frame(args.video, 0)
-    layout = LCK_2025.scaled(frame.shape[1], frame.shape[0])
+    layout = tracker.video_layout(args.video)
     save_image(args.out, background.clean_minimap(args.video, args.every, layout))
     print(f"clean minimap -> {args.out}")
 
