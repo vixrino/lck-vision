@@ -60,7 +60,8 @@ def cmd_report(args):
     df = pd.read_csv(args.csv)
     if df.empty:
         raise SystemExit("no detections in csv")
-    report.build(tracker.smooth(df), Path(args.out), load_background(args.background))
+    df = tracker.fill_gaps(tracker.smooth(df))
+    report.build(df, Path(args.out), load_background(args.background))
 
 
 def main():
