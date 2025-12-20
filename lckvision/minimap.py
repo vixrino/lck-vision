@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import cv2
@@ -6,6 +7,7 @@ import numpy as np
 PAD = 8
 ICON_SIZES = range(11, 14)
 MIN_SCORE = 0.62
+POOL = ThreadPoolExecutor()
 
 
 @dataclass
@@ -65,9 +67,9 @@ def foreground(minimap, background, threshold=35):
 def locate(minimap, templates_by_player, background=None, min_score=MIN_SCORE, radius=6):
     h, w = minimap.shape[:2]
     fg = None if background is None else foreground(minimap, background)
+    maps = POOL.map(lambda templates: score_map(minimap, templates), templates_by_player)
     candidates = []
-    for player, templates in enumerate(templates_by_player):
-        scores = score_map(minimap, templates)
+    for player, scores in enumerate(maps):
         if fg is not None:
             scores[fg < 0.45] = -1
         _, value, _, (x, y) = cv2.minMaxLoc(scores)
