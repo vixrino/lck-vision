@@ -4,8 +4,8 @@ import cv2
 import numpy as np
 
 PAD = 8
-ICON_SIZES = range(11, 16)
-MIN_SCORE = 0.75
+ICON_SIZES = range(11, 14)
+MIN_SCORE = 0.62
 
 
 @dataclass
@@ -37,7 +37,7 @@ def icon_templates(portrait):
     for size in ICON_SIZES:
         icon = cv2.resize(inner, (size, size), interpolation=cv2.INTER_AREA)
         mask = np.zeros((size, size), np.uint8)
-        cv2.circle(mask, (size // 2, size // 2), size // 2 - 2, 255, -1)
+        cv2.circle(mask, (size // 2, size // 2), size // 2, 255, -1)
         templates.append((icon, cv2.merge([mask] * 3)))
     return templates
 
@@ -52,9 +52,7 @@ def score_map(minimap, templates):
         res = cv2.matchTemplate(padded, icon, cv2.TM_CCOEFF_NORMED, mask=mask)
         res = np.nan_to_num(res, nan=-1, posinf=-1, neginf=-1)
         off = PAD - size // 2
-        res = res[off:off + h, off:off + w]
-        ph, pw = res.shape
-        best[:ph, :pw] = np.maximum(best[:ph, :pw], res)
+        best = np.maximum(best, res[off:off + h, off:off + w])
 
     return best
 
