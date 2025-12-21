@@ -18,7 +18,7 @@ Le broadcast LCK a toujours le même overlay, donc j'ai juste noté les coordonn
 
 ![layout](docs/img/layout.jpg)
 
-### 2. Les portraits = les templates
+### 2. Les portraits = les templates de départ
 
 Au lieu d'entraîner un modèle pour reconnaître ~170 champions, je prends les portraits affichés sur les côtés de l'écran à un instant où tout le monde est vivant. Ça donne directement les 10 bonnes images, dans l'ordre top / jungle / mid / adc / support.
 
