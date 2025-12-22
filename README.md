@@ -43,7 +43,7 @@ Si on prend la médiane de la minimap sur toute la game (une image toutes les 15
 
 ![clean minimap](docs/img/clean_minimap.jpg)
 
-Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève la plupart des faux positifs.
+Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève une bonne partie des faux positifs.
 
 Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G, le rectangle blanc c'est la caméra) :
 
