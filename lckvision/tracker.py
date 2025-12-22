@@ -1,27 +1,35 @@
 import pandas as pd
 
 from . import minimap, portraits
-from .background import clean_minimap
 from .layout import LCK_2025
+from .portraits import PLAYERS
 from .video import iter_frames, read_frame
 
 
-def track(path, ref_time, every=1.0, start=0.0, end=None, layout=LCK_2025):
+def load_templates(path, ref_time, layout=LCK_2025):
     ref = read_frame(path, ref_time)
-    layout = layout.scaled(ref.shape[1])
-    templates = portraits.templates(ref, layout)
-    background = clean_minimap(path, layout=layout)
-    names = portraits.players()
+    layout = layout.scaled(ref.shape[1], ref.shape[0])
+    return portraits.templates(ref, layout), layout
 
+
+def to_rows(detections):
+    return [
+        {"team": PLAYERS[d.player][0], "role": PLAYERS[d.player][1], "x": d.x, "y": d.y, "score": d.score}
+        for d in detections
+    ]
+
+
+def detect_frame(mm, templates, background=None):
+    return to_rows(minimap.locate(mm, templates, background))
+
+
+def track(path, ref_time, background, every=1.0, start=0.0, end=None):
+    templates, layout = load_templates(path, ref_time)
     rows = []
     for t, frame in iter_frames(path, every, start, end):
         mm = layout.minimap.crop(frame)
-        if not minimap.is_ingame(mm):
-            continue
-        for d in minimap.locate(mm, templates, background):
-            team, role = names[d.player]
-            rows.append({"t": round(t, 2), "team": team, "role": role, "x": d.x, "y": d.y, "score": d.score})
-
+        if minimap.is_ingame(mm):
+            rows += [{"t": round(t, 2), **r} for r in detect_frame(mm, templates, background)]
     return pd.DataFrame(rows, columns=["t", "team", "role", "x", "y", "score"])
 
 

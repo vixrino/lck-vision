@@ -15,8 +15,8 @@ def annotate(minimap, rows, scale=4):
         center = (int(r["x"] * w), int(r["y"] * h))
         color = team_color(r["team"])
         cv2.circle(img, center, 8 * scale, color, 2)
-        cv2.putText(img, r["role"], (center[0] - 18, center[1] - 9 * scale), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 3)
-        cv2.putText(img, r["role"], (center[0] - 18, center[1] - 9 * scale), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
+        for ink, thickness in [((0, 0, 0), 3), ((255, 255, 255), 1)]:
+            cv2.putText(img, r["role"], (center[0] - 18, center[1] - 9 * scale), cv2.FONT_HERSHEY_SIMPLEX, 0.45, ink, thickness)
     return img
 
 

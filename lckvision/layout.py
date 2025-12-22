@@ -23,7 +23,9 @@ class Layout:
     blue_portraits: list
     red_portraits: list
 
-    def scaled(self, width):
+    def scaled(self, width, height):
+        if abs(width / height - 16 / 9) > 0.01:
+            raise ValueError(f"expected a 16:9 broadcast, got {width}x{height}")
         k = width / BASE_WIDTH
         return Layout(
             self.minimap.scaled(k),

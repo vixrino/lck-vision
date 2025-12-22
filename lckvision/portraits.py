@@ -5,8 +5,7 @@ from .minimap import icon_templates
 ROLES = ["top", "jungle", "mid", "adc", "support"]
 
 
-def players():
-    return [("blue", role) for role in ROLES] + [("red", role) for role in ROLES]
+PLAYERS = [(team, role) for team in ["blue", "red"] for role in ROLES]
 
 
 def extract(frame, layout):
