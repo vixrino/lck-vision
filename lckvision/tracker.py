@@ -34,6 +34,8 @@ def track(path, ref_time, background, every=1.0, start=0.0, end=None):
 
 
 def smooth(df, window=5, max_dist=0.12):
+    if df.empty:
+        return df
     out = []
     for _, g in df.sort_values("t").groupby(["team", "role"]):
         median = g[["x", "y"]].rolling(window, center=True, min_periods=1).median()

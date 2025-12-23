@@ -97,7 +97,7 @@ def jungle_paths(df, background, path, start=90, until=210):
 
 def zone_table(df, path):
     order = [(team, role) for team in ["blue", "red"] for role in ROLES]
-    table = zones.occupancy(df).reindex(order) * 100
+    table = zones.occupancy(df).reindex(order, fill_value=0) * 100
     table.index = [f"{t} {r}" for t, r in table.index]
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.imshow(table.to_numpy(), cmap="Greys", vmin=0, vmax=100, aspect="auto")

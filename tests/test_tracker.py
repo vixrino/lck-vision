@@ -27,6 +27,9 @@ def test_game_time():
     assert add_game_time(path_with_outlier())["game_time"].iloc[0] == 0
 
 
+def test_smooth_empty():
+    assert smooth(pd.DataFrame(columns=["t", "team", "role", "x", "y"])).empty
+
 
 def test_rows_have_team_and_role():
     rows = to_rows([Detection(7, 0.5, 0.25, 0.9)])
