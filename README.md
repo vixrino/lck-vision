@@ -45,7 +45,20 @@ Si on prend la médiane de la minimap sur toute la game (une image toutes les 15
 
 Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève une bonne partie des faux positifs.
 
-Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G, le rectangle blanc c'est la caméra) :
+### 5. Apprendre les vraies icônes de la minimap
+
+Le portrait du HUD et l'icône de la minimap ne sont pas la même image (skin, flou, l'anneau de couleur autour...). Pour Keria le score tournait autour de 0.66, donc juste au dessus du seuil, et en regardant les détections une sur deux était sur du terrain vide.
+
+Du coup il y a un premier passage rapide (1 frame toutes les 10 s) avec les portraits, je garde les 40 détections les plus sûres de chaque joueur et je fais la médiane des patchs de 15x15 px autour. Ça donne l'icône telle qu'elle est vraiment affichée sur la minimap, avec l'anneau. En haut les portraits, en bas les icônes apprises :
+
+![icons](docs/img/icons.png)
+
+```bash
+python -m lckvision icons data/game.mp4 --ref 600   # -> output/icons.png
+```
+
+Avec ces icônes les scores sont beaucoup plus tranchés : les vraies détections sont au dessus de 0.8 et les fausses entre 0.55 et 0.7, donc j'ai pu monter le seuil à 0.72.
+
 
 ![detection](docs/img/detection.jpg)
 
