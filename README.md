@@ -117,6 +117,14 @@ Le début de la game, de 1:30 (apparition des camps) à 3:30. Oner (bleu) commen
 
 ![jungle](docs/img/jungle_paths.png)
 
+### Présence des junglers près des lanes
+
+Pour chaque seconde des 14 premières minutes, je regarde si le jungler est à moins de 12 % de la carte d'une lane (hors bases) :
+
+![jungle presence](docs/img/jungle_presence.png)
+
+Les deux junglers sont surtout autour de la mid, mais la mid passe au milieu des deux jungles donc c'est un peu gonflé. Oner est un peu plus souvent côté bot que Canyon.
+
 ### Temps passé par zone
 
 La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec des règles sur x et y, voir `zones.py`.
