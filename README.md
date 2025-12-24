@@ -59,10 +59,15 @@ python -m lckvision icons data/game.mp4 --ref 600   # -> output/icons.png
 
 Avec ces icônes les scores sont beaucoup plus tranchés : les vraies détections sont au dessus de 0.8 et les fausses entre 0.55 et 0.7, donc j'ai pu monter le seuil à 0.72.
 
+### 6. Le rectangle de la caméra
+
+Le rectangle blanc de la caméra passe souvent sur les icônes et fait baisser le score. Je l'enlève avant le matching : les pixels blancs qui forment une ligne d'au moins 15 px (ouverture morphologique horizontale et verticale) sont effacés avec `cv2.inpaint`. Au début j'enlevais tous les pixels blancs mais ça effaçait aussi des morceaux des icônes.
+
+Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
 
 ![detection](docs/img/detection.jpg)
 
-C'est pas parfait : à gauche Oner (l'icône rose dans le rectangle) n'est pas trouvé et le cercle "jungle" bleu est sur le mid de Gen.G, à droite le support bleu est sur une zone vide. Ici c'est frame par frame, pendant le tracking c'est un peu mieux grâce à l'étape 5.
+Toujours pas parfait : à droite le cercle "adc" rouge au centre est sur une ward, et le mid bleu à gauche est collé à la base, je ne suis pas sûr que ce soit juste.
 
 ### 5. Tracking
 
