@@ -101,11 +101,15 @@ Bleu = T1 (Doran, Oner, Faker, Gumayusi, Keria), rouge = Gen.G (Kiin, Canyon, Ch
 
 On voit bien les rôles : Kiin en top lane, les deux mids au centre, Canyon dans sa jungle. Doran a une grosse tache en bas à droite : j'ai cru à une erreur mais en regardant la VOD vers 18 min les deux toplaners sont vraiment descendus bot (côté dragon). Keria n'est vu que 19 % du temps (souvent caché sous l'icône de Gumayusi ou d'un autre), donc sa heatmap est à prendre avec des pincettes.
 
-### Heatmaps par équipe
+### Heatmaps par équipe et par phase de jeu
 
 ![teams](docs/img/heatmaps_teams.png)
 
-Les deux équipes passent le plus de temps autour du mid.
+Découpé en 3 phases (0-14 min, 14-25 min, après 25 min) :
+
+![phases](docs/img/heatmaps_phases.png)
+
+Pendant la phase de lane c'est assez symétrique. Après 25 min, Gen.G joue surtout dans la jungle de T1 côté top, et T1 reste plutôt de son côté de la rivière.
 
 ### Pathing des junglers
 
