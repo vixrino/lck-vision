@@ -131,7 +131,8 @@ La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec 
 
 ![zones](docs/img/zones.png)
 
-Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc après la phase de lane tout le monde finit dedans (les deux ADC ~30 %). Keria à 47 % dans la jungle bleue c'est en partie vrai (wards, roams) mais il y a sûrement aussi des erreurs de détection.
+Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc après la phase de lane beaucoup de monde finit dedans (les deux ADC ~30 %). Les junglers passent 54 % du temps dans leur propre jungle.
+
 
 ### Teamfights
 
