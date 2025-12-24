@@ -78,7 +78,18 @@ Toujours pas parfait : à droite le cercle "adc" rouge au centre est sur une war
 - tout est sauvegardé dans un CSV : `t, game_time, team, role, x, y, score`
 - au moment du `report`, les positions aberrantes sont enlevées avec une médiane glissante (5 détections par joueur), puis les trous de 3 s max sont remplis par interpolation linéaire
 
-Sur la game de test : 1720 frames en jeu, **8.8 joueurs détectés par frame en moyenne**. Je n'ai pas de vérité terrain, donc pour estimer la qualité je regarde si un joueur est toujours au même endroit (à 8 % de la map près) une seconde avant ou après : c'est le cas pour **95 %** des détections (91 % pendant les fights). Avant le fix du masque et le bonus temporel j'étais à 83 % (76 % en fight).
+### Est-ce que ça marche ?
+
+Avant je mesurais la qualité en regardant si un joueur était toujours au même endroit une seconde avant ou après, et j'avais 95 %. Mais ça ne voit pas un faux positif qui reste collé à un endroit vide de la carte, et c'était justement le problème de Keria. Donc cette fois j'ai vérifié à la main des détections tirées au hasard (icône apprise à côté du patch détecté) :
+
+| version | détections / frame | correctes à l'oeil |
+|---|---|---|
+| portraits, seuil 0.62 | 8.8 | 27 à 33 sur 48 (~60 %) |
+| icônes apprises + caméra enlevée | 7.0 | 51 à 55 sur 60 (~88 %) |
+
+Il y a moins de détections par frame mais plus de bonnes : à peu près 6.2 vraies détections par frame contre 5.3 avant. Les erreurs qui restent c'est surtout l'icône de Doran (très sombre) qui matche sur des murs.
+
+Sur la game de test (1720 frames en jeu) : ~40 s pour apprendre les icônes et ~50 s pour le tracking sur mon Mac.
 
 ## Résultats
 
