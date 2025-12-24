@@ -99,7 +99,7 @@ Bleu = T1 (Doran, Oner, Faker, Gumayusi, Keria), rouge = Gen.G (Kiin, Canyon, Ch
 
 ![heatmaps](docs/img/heatmaps_players.png)
 
-On voit bien les rôles pour Gen.G : Kiin en top lane, Canyon dans sa jungle, Chovy au mid, Duro autour de la rivière côté bot. Côté T1 c'est plus dispersé, et le point bleu à gauche chez Doran et Oner c'est sûrement un faux positif qui revient souvent au même endroit.
+On voit bien les rôles : Kiin en top lane, les deux mids au centre, Canyon dans sa jungle. Doran a une grosse tache en bas à droite : j'ai cru à une erreur mais en regardant la VOD vers 18 min les deux toplaners sont vraiment descendus bot (côté dragon). Keria n'est vu que 19 % du temps (souvent caché sous l'icône de Gumayusi ou d'un autre), donc sa heatmap est à prendre avec des pincettes.
 
 ### Heatmaps par équipe
 
