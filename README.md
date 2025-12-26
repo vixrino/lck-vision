@@ -158,7 +158,7 @@ Le plus visible c'est `enemy_half` : les laners de Gen.G passent environ la moit
 
 ### Teamfights
 
-Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les détections espacées de moins de 6 s sont regroupées et je garde seulement les fights d'au moins 4 s.
+Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les détections espacées de moins de 6 s sont regroupées et je garde seulement les fights d'au moins 4 s. La zone est celle du moment où il y a le plus de joueurs.
 
 ![fights](docs/img/fights.png)
 
