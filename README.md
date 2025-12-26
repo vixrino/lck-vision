@@ -164,14 +164,12 @@ Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 
 
 | début | durée (s) | joueurs vus | zone |
 |---|---|---|---|
-| 16:45 | 16 | 6 | red jungle |
-| 17:48 | 6 | 4 | mid |
-| 18:24 | 6 | 4 | river |
-| 20:54 | 6 | 7 | blue jungle |
-| 22:15 | 15 | 5 | red jungle |
-| 23:47 | 8 | 6 | red jungle |
-| 24:40 | 5 | 5 | blue jungle |
-| 27:12 | 11 | 5 | blue jungle |
+| 05:05 | 7 | 4 | river |
+| 14:08 | 6 | 4 | river |
+| 16:48 | 4 | 5 | red jungle |
+| 18:24 | 5 | 4 | river |
+| 20:53 | 4 | 5 | blue jungle |
+| 26:41 | 4 | 6 | river |
 
 J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Il est classé "red jungle" parce que le fight part de la fosse et se finit dans la jungle de Gen.G juste à côté : la zone est prise au moment où il y a le plus de joueurs, avant je prenais la première seconde et ça donnait "river". Les petits fights du début de game (2v2 bot) ne sont pas détectés.
 
