@@ -171,7 +171,7 @@ Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 
 | 20:53 | 4 | 5 | blue jungle |
 | 26:41 | 4 | 6 | river |
 
-J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Il est classé "red jungle" parce que le fight part de la fosse et se finit dans la jungle de Gen.G juste à côté : la zone est prise au moment où il y a le plus de joueurs, avant je prenais la première seconde et ça donnait "river". Les petits fights du début de game (2v2 bot) ne sont pas détectés.
+J'ai vérifié chaque fight dans la VOD : 05:05 c'est une escarmouche bot avec les junglers, 16:48 le fight au dragon (qui finit dans la jungle de Gen.G à côté de la fosse), 26:41 un fight dans la jungle de T1 côté top. Avec l'ancienne version j'avais 8 fights, mais une partie venait de faux positifs, et le fight du dragon était trouvé plus long (16 s). Les fights restent sous-estimés en durée parce que pendant les gros fights les icônes se superposent.
 
 ## Installation
 
