@@ -133,6 +133,28 @@ La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec 
 
 Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc après la phase de lane beaucoup de monde finit dedans (les deux ADC ~30 %). Les junglers passent 54 % du temps dans leur propre jungle.
 
+### Stats par joueur
+
+Dans `output/report/players.csv` (et `summary.json`) :
+- `seen` : % des frames où le joueur est détecté
+- `distance` : distance parcourue en % de la largeur de la carte par minute (les sauts de plus de 6 % en 1 s comme les recall sont ignorés)
+- `enemy_half` : % du temps dans la moitié de la carte de l'autre équipe
+- `teammate` : distance moyenne au coéquipier le plus proche (en % de la carte)
+
+| joueur | seen | distance | enemy_half | teammate |
+|---|---|---|---|---|
+| Doran (top) | 75 | 98.6 | 14 | 35.3 |
+| Oner (jungle) | 69 | 110.5 | 8 | 22.8 |
+| Faker (mid) | 69 | 101.6 | 8 | 27.2 |
+| Gumayusi (adc) | 78 | 108.5 | 17 | 28.4 |
+| Keria (support) | 19 | 103.3 | 31 | 24.8 |
+| Kiin (top) | 76 | 101.0 | 58 | 38.5 |
+| Canyon (jungle) | 68 | 109.6 | 23 | 19.0 |
+| Chovy (mid) | 88 | 97.3 | 56 | 27.5 |
+| Ruler (adc) | 83 | 111.6 | 45 | 19.6 |
+| Duro (support) | 89 | 122.4 | 46 | 19.8 |
+
+Le plus visible c'est `enemy_half` : les laners de Gen.G passent environ la moitié de la game dans la moitié de T1, ceux de T1 moins de 20 % chez Gen.G. Les toplaners sont les plus isolés (~35-40 % de la carte du coéquipier le plus proche), logique.
 
 ### Teamfights
 
