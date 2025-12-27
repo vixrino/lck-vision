@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from lckvision.layout import LCK_2025, Rect
-from lckvision.minimap import icon_templates, is_ingame, locate
+from lckvision.minimap import Detection, icon_templates, is_ingame, locate
 
 
 def fake_portrait(seed):
@@ -53,6 +53,18 @@ def test_layout_scaling():
 def test_layout_rejects_other_ratios():
     with pytest.raises(ValueError):
         LCK_2025.scaled(1024, 768)
+
+
+def test_previous_position_breaks_ties():
+    minimap = np.full((178, 176, 3), 40, np.uint8)
+    portrait = fake_portrait(5)
+    paste_icon(minimap, portrait, 40, 40)
+    paste_icon(minimap, portrait, 130, 130)
+    previous = [Detection(0, 128 / 176, 131 / 178, 1.0)]
+
+    found = locate(minimap, [icon_templates(portrait)], previous=previous)
+
+    assert abs(found[0].x * 176 - 130) <= 1
 
 
 def test_background_filters_static_lookalikes():
