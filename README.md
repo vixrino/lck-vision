@@ -195,6 +195,7 @@ python -m lckvision icons data/game.mp4 --ref 600
 # 3. tracking : --game-start = moment de la vidéo où le timer est à 0:00
 python -m lckvision track data/game.mp4 --game-start 339
 
+# 4. graphes, stats et summary.json dans output/report
 python -m lckvision report output/raw.csv
 
 # vérifier la détection sur une frame
