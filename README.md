@@ -189,9 +189,8 @@ Il faut une VOD LCK en local (je l'ai téléchargée avec `yt-dlp`, elle n'est p
 # 1. minimap propre (médiane), sauvegardée dans output/minimap.png
 python -m lckvision background data/game.mp4
 
-# 2. tracking : --ref = un moment où les 10 portraits sont visibles
-#               --game-start = moment de la vidéo où le timer est à 0:00
-python -m lckvision track data/game.mp4 --ref 600 --game-start 339
+# 2. icônes de la minimap : --ref = un moment où les 10 portraits sont visibles
+python -m lckvision icons data/game.mp4 --ref 600
 
 # 3. graphes dans output/report
 python -m lckvision report output/raw.csv
