@@ -192,7 +192,9 @@ python -m lckvision background data/game.mp4
 # 2. icônes de la minimap : --ref = un moment où les 10 portraits sont visibles
 python -m lckvision icons data/game.mp4 --ref 600
 
-# 3. graphes dans output/report
+# 3. tracking : --game-start = moment de la vidéo où le timer est à 0:00
+python -m lckvision track data/game.mp4 --game-start 339
+
 python -m lckvision report output/raw.csv
 
 # vérifier la détection sur une frame
