@@ -222,7 +222,7 @@ Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
 ## Limites
 
 - ça ne marche que sur l'overlay LCK 2025, si l'overlay change il faut refaire `layout.py`
-- dans les gros teamfights les icônes se superposent et il manque souvent des joueurs
+- dans les gros teamfights les icônes se superposent et il manque souvent des joueurs, surtout les supports
 - les portraits changent quand un joueur est mort (gris), donc il faut bien choisir `--ref`
 - quelques faux positifs reviennent toujours aux mêmes endroits
 - pas de détection des kills / objectifs, il faudrait de l'OCR sur le scoreboard
