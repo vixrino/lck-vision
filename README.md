@@ -199,7 +199,7 @@ python -m lckvision track data/game.mp4 --game-start 339
 python -m lckvision report output/raw.csv
 
 # vérifier la détection sur une frame
-python -m lckvision frame data/game.mp4 900 --ref 600
+python -m lckvision frame data/game.mp4 900
 ```
 
 Les images du README :
