@@ -4,15 +4,19 @@ Analyse de games LCK (League of Legends) à partir de la vidéo du stream, avec 
 
 Les games pro ne sont pas dispo sur l'API publique de Riot, donc si on veut des stats de position (heatmaps, pathing du jungler, teamfights...) il faut les sortir directement de la vidéo. C'est ce que fait ce projet : il lit la minimap du broadcast LCK image par image et retrouve où est chaque joueur.
 
-Testé sur **T1 vs Gen.G, game 1, LCK 2025 (W10D3)**, VOD YouTube en 720p.
+Testé sur **T1 vs Gen.G, game 1, LCK 2025 (saison régulière)**, VOD YouTube en 720p.
 
-![layout](docs/img/layout.jpg)
+![tracking](docs/img/tracking.gif)
+
+*40 secondes autour du fight au dragon (16:45), accéléré x4. Bleu = T1, rouge = Gen.G.*
 
 ## Comment ça marche
 
 ### 1. Le layout du broadcast
 
-Le broadcast LCK a toujours le même overlay, donc j'ai juste noté les coordonnées de la minimap (en jaune) et des portraits des 10 joueurs (bleu / rouge) pour une vidéo en 1280x720. Pour une autre résolution les rectangles sont mis à l'échelle (`Layout.scaled`).
+Le broadcast LCK a toujours le même overlay, donc j'ai juste noté les coordonnées de la minimap (en jaune) et des portraits des 10 joueurs (bleu / rouge) pour une vidéo en 1280x720. Pour une autre résolution les rectangles sont mis à l'échelle (`Layout.scaled`), il faut juste que la vidéo soit en 16:9.
+
+![layout](docs/img/layout.jpg)
 
 ### 2. Les portraits = les templates
 
@@ -20,14 +24,18 @@ Au lieu d'entraîner un modèle pour reconnaître ~170 champions, je prends les 
 
 ![portraits](docs/img/portraits.png)
 
+(les chiffres en bas à gauche c'est le niveau, ils restent dans le template mais ça gêne pas trop)
+
 ### 3. Template matching sur la minimap
 
-Chaque portrait est réduit à la taille d'une icône de minimap (11 à 15 px, on teste plusieurs tailles) avec un masque circulaire, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap.
+Chaque portrait est réduit à la taille d'une icône de minimap (11 à 13 px, on teste plusieurs tailles) avec un masque rond, puis on fait un `cv2.matchTemplate` (`TM_CCOEFF_NORMED`) sur la minimap. On garde le meilleur match si le score est au dessus de 0.62.
 
 Problèmes rencontrés :
 - les icônes collées au bord de la minimap n'étaient pas trouvées → padding de la minimap avant le matching
 - deux joueurs pouvaient être détectés au même endroit → on assigne les joueurs du meilleur score au moins bon, et une position prise n'est plus dispo pour les suivants
+- au début mon masque rond était trop petit (rayon - 2 px), sur une icône de 11 px ça ne comparait que ~30 pixels et ça matchait n'importe quoi sur le terrain. Avec le cercle entier c'est beaucoup mieux
 - des faux positifs sur des zones vides de la carte → voir étape 4
+- c'était lent (~9 min pour une game), les 10 `matchTemplate` sont maintenant lancés en parallèle avec un `ThreadPoolExecutor` (OpenCV relâche le GIL) → ~1 min 20
 
 ### 4. Une minimap "propre" avec la médiane
 
@@ -37,34 +45,41 @@ Si on prend la médiane de la minimap sur toute la game (une image toutes les 15
 
 Ensuite, un champion ne peut être que là où la frame est différente de ce fond. Ça enlève la plupart des faux positifs.
 
-Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G) :
+Résultat sur deux frames (cercles bleus = T1, rouges = Gen.G, le rectangle blanc c'est la caméra) :
 
 ![detection](docs/img/detection.jpg)
+
+C'est pas parfait : à gauche Oner (l'icône rose dans le rectangle) n'est pas trouvé et le cercle "jungle" bleu est sur le mid de Gen.G, à droite le support bleu est sur une zone vide. Ici c'est frame par frame, pendant le tracking c'est un peu mieux grâce à l'étape 5.
 
 ### 5. Tracking
 
 - on prend 1 frame par seconde
 - les frames qui ne sont pas en jeu (draft, replays, plans de la salle) sont ignorées en regardant la quantité de "lane" (beige) et de murs (noir) dans la minimap
-- les positions aberrantes sont enlevées avec une médiane glissante sur 5 s
+- quand les icônes se superposent (teamfights) les joueurs s'échangeaient souvent d'une seconde à l'autre. Maintenant on donne un petit bonus (+0.1) au score près de la position de la seconde d'avant
 - tout est sauvegardé dans un CSV : `t, game_time, team, role, x, y, score`
+- au moment du `report`, les positions aberrantes sont enlevées avec une médiane glissante (5 détections par joueur)
 
-Sur la game de test : 1720 frames en jeu, **8.9 joueurs détectés par frame en moyenne**, score médian de 0.90.
+Sur la game de test : 1720 frames en jeu, **8.8 joueurs détectés par frame en moyenne**. Je n'ai pas de vérité terrain, donc pour estimer la qualité je regarde si un joueur est toujours au même endroit (à 8 % de la map près) une seconde avant ou après : c'est le cas pour **95 %** des détections (91 % pendant les fights). Avant le fix du masque et le bonus temporel j'étais à 83 % (76 % en fight).
 
 ## Résultats
 
 ### Heatmaps par joueur
 
+Bleu = T1 (Doran, Oner, Faker, Gumayusi, Keria), rouge = Gen.G (Kiin, Canyon, Chovy, Ruler, Duro).
+
 ![heatmaps](docs/img/heatmaps_players.png)
 
-On voit bien les rôles : les tops en top lane, les mids sur l'axe du milieu, les junglers dans leur jungle. Le support de Gen.G (Duro) passe beaucoup de temps dans la rivière côté bot.
+On voit bien les rôles pour Gen.G : Kiin en top lane, Canyon dans sa jungle, Chovy au mid, Duro autour de la rivière côté bot. Côté T1 c'est plus dispersé, et le point bleu à gauche chez Doran et Oner c'est sûrement un faux positif qui revient souvent au même endroit.
 
 ### Heatmaps par équipe
 
 ![teams](docs/img/heatmaps_teams.png)
 
+Les deux équipes passent le plus de temps autour du mid.
+
 ### Pathing des junglers
 
-Le début de la game (de 1:30, quand les camps apparaissent, à 3:30). Oner (bleu) commence en bas de sa jungle et remonte vers le top, Canyon (rouge) fait pareil de son côté.
+Le début de la game, de 1:30 (apparition des camps) à 3:30. Oner (bleu) commence en bas de sa jungle et remonte vers le top, Canyon (rouge) fait pareil de son côté.
 
 ![jungle](docs/img/jungle_paths.png)
 
@@ -74,13 +89,26 @@ La carte est découpée en zones simples (bases, lanes, rivière, jungles) avec 
 
 ![zones](docs/img/zones.png)
 
+Les zones sont assez grossières : la "mid" c'est toute la diagonale, donc après la phase de lane tout le monde finit dedans (les deux ADC ~30 %). Keria à 47 % dans la jungle bleue c'est en partie vrai (wards, roams) mais il y a sûrement aussi des erreurs de détection.
+
 ### Teamfights
 
-Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les secondes consécutives sont regroupées.
+Un fight = au moins 4 joueurs dans un rayon de 12% de la minimap, avec au moins 2 joueurs de chaque équipe. Les détections espacées de moins de 6 s sont regroupées et je garde seulement les fights d'au moins 4 s.
 
 ![fights](docs/img/fights.png)
 
-J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:42 c'est bien le 5v5 au dragon.
+| début | durée (s) | joueurs vus | zone |
+|---|---|---|---|
+| 16:45 | 16 | 6 | river |
+| 17:48 | 6 | 4 | mid |
+| 18:24 | 6 | 4 | river |
+| 20:54 | 6 | 7 | blue jungle |
+| 22:15 | 15 | 5 | red jungle |
+| 23:47 | 8 | 6 | red jungle |
+| 24:40 | 5 | 5 | blue jungle |
+| 27:12 | 11 | 5 | blue jungle |
+
+J'ai vérifié à la main quelques fights dans la VOD, par exemple à 16:45 c'est bien le fight au dragon (le tool ne voit que 6 joueurs parce que les icônes se superposent). Les petits fights du début de game (2v2 bot) ne sont pas détectés.
 
 ## Installation
 
@@ -95,21 +123,28 @@ Il faut une VOD LCK en local (je l'ai téléchargée avec `yt-dlp`, elle n'est p
 ## Utilisation
 
 ```bash
-# minimap propre (médiane)
+# 1. minimap propre (médiane), sauvegardée dans output/minimap.png
 python -m lckvision background data/game.mp4
 
-# tracking : --ref = un moment où les 10 portraits sont visibles
-#            --game-start = moment de la vidéo où le timer est à 0:00
-python -m lckvision track data/game.mp4 --ref 600 --game-start 339 -o output/raw.csv
+# 2. tracking : --ref = un moment où les 10 portraits sont visibles
+#               --game-start = moment de la vidéo où le timer est à 0:00
+python -m lckvision track data/game.mp4 --ref 600 --game-start 339
 
-# graphes
-python -m lckvision report output/raw.csv -o output/report
+# 3. graphes dans output/report
+python -m lckvision report output/raw.csv
 
 # vérifier la détection sur une frame
-python -m lckvision frame data/game.mp4 900 --ref 600 --background output/minimap.png
+python -m lckvision frame data/game.mp4 900 --ref 600
 ```
 
-Les images du README sont faites avec `scripts/make_figures.py`.
+Les images du README :
+
+```bash
+PYTHONPATH=. python scripts/make_figures.py data/game.mp4 600 docs/img 900 1200
+PYTHONPATH=. python scripts/make_gif.py data/game.mp4 output/raw.csv 1325 1365 docs/img/tracking.gif
+```
+
+Les graphes viennent de la commande `report`.
 
 ## Tests
 
@@ -122,9 +157,9 @@ Les tests utilisent des fausses minimaps générées (pas besoin de la vidéo).
 ## Limites
 
 - ça ne marche que sur l'overlay LCK 2025, si l'overlay change il faut refaire `layout.py`
-- dans les gros teamfights les icônes se superposent et la détection se trompe souvent
+- dans les gros teamfights les icônes se superposent et il manque souvent des joueurs
 - les portraits changent quand un joueur est mort (gris), donc il faut bien choisir `--ref`
-- le tracking est lent (~9 min pour une game de 30 min sur mon Mac)
+- quelques faux positifs reviennent toujours aux mêmes endroits
 - pas de détection des kills / objectifs, il faudrait de l'OCR sur le scoreboard
 
 ## TODO
