@@ -44,17 +44,24 @@ def detect(df, max_gap=6, min_duration=4):
         last = fights[-1] if fights else None
         if last and t - last.end <= max_gap:
             last.end = t
-            last.size = max(last.size, size)
+            if size > last.size:
+                last.x, last.y, last.size = x, y, size
         else:
             fights.append(Fight(t, t, x, y, size))
 
     return [f for f in fights if f.duration >= min_duration]
 
 
+def clock(seconds):
+    sign = "-" if seconds < 0 else ""
+    minutes, seconds = divmod(int(abs(seconds)), 60)
+    return f"{sign}{minutes:02d}:{seconds:02d}"
+
+
 def describe(fights):
     return [
         {
-            "start": f"{int(f.start // 60):02d}:{int(f.start % 60):02d}",
+            "start": clock(f.start),
             "duration": int(f.duration),
             "players": f.size,
             "zone": zone(f.x, f.y),
