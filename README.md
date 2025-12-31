@@ -247,6 +247,7 @@ lckvision/
   background.py  minimap propre (médiane)
   tracker.py     tracking sur toute la vidéo + lissage + interpolation
   zones.py       découpage de la carte
+  stats.py       stats par joueur, présence des junglers
   fights.py      détection des teamfights
   report.py      graphes
   draw.py        dessin des détections
