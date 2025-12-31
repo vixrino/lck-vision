@@ -243,6 +243,7 @@ lckvision/
   video.py       lecture des frames
   portraits.py   extraction des portraits
   minimap.py     détection des champions sur la minimap
+  icons.py       icônes apprises sur la minimap
   background.py  minimap propre (médiane)
   tracker.py     tracking sur toute la vidéo + lissage
   zones.py       découpage de la carte
