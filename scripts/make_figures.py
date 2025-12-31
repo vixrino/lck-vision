@@ -1,9 +1,11 @@
 import sys
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from lckvision import draw, portraits, tracker
+from lckvision.cli import BACKGROUND, load_background
 from lckvision.video import read_frame
 
 if len(sys.argv) < 5:
@@ -14,7 +16,8 @@ times = [float(t) for t in sys.argv[4:]]
 
 templates, layout = tracker.load_templates(video, ref_time)
 ref = read_frame(video, ref_time)
-background = cv2.imread("output/minimap.png")
+background = load_background(BACKGROUND)
+Path(out).mkdir(parents=True, exist_ok=True)
 
 cv2.imwrite(f"{out}/layout.jpg", draw.layout_overlay(ref, layout), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
